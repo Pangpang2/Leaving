@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="employee info encryption" author="Justin Jia">
+        <addColumn tableName="LA_EMPLOYEE_PI">
+            <column name="salt" type="varchar(8)" />
+        </addColumn>
+        <modifyDataType tableName="LA_EMPLOYEE_PI" columnName="idNum" newDataType="varchar(128)" />
+        <modifyDataType tableName="LA_EMPLOYEE_PI" columnName="phone" newDataType="varchar(128)" />
+        <modifyDataType tableName="LA_EMPLOYEE_PI" columnName="email" newDataType="varchar(128)" />
+    </changeSet>
+</databaseChangeLog>

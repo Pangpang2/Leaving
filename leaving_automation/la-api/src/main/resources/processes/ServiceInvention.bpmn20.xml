@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="ServiceInvention" name="Service Invention" isExecutable="true">
+    <startEvent id="sid-892ffe23-7197-4d8f-bb7f-5754569bcc3e"/>
+    <userTask id="sid-3fcc823f-dd8f-45f4-9fba-20a0c09c8b96" activiti:assignee="#{self}" name="Read service invention policy" />
+    <endEvent id="sid-f065bd60-0abe-4ed5-a2fe-dad2dcf6ab99"/>
+    <sequenceFlow id="sid-16eebc5f-7f79-4efb-a32b-8eb46ad8c677" sourceRef="sid-892ffe23-7197-4d8f-bb7f-5754569bcc3e" targetRef="sid-3fcc823f-dd8f-45f4-9fba-20a0c09c8b96"/>
+    <sequenceFlow id="sid-6348a8a8-a10b-4b07-82c0-f82f4ad2be83" sourceRef="sid-3fcc823f-dd8f-45f4-9fba-20a0c09c8b96" targetRef="sid-f065bd60-0abe-4ed5-a2fe-dad2dcf6ab99"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ServiceInvention">
+    <bpmndi:BPMNPlane bpmnElement="ServiceInvention" id="BPMNPlane_ServiceInvention">
+      <bpmndi:BPMNShape id="shape-a7401fe2-edfe-4803-98b4-5bb8fcc20947" bpmnElement="sid-892ffe23-7197-4d8f-bb7f-5754569bcc3e">
+        <omgdc:Bounds x="-70.0" y="-40.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-e6d8fca0-e8cc-48e0-b86b-edb76dd23b77" bpmnElement="sid-3fcc823f-dd8f-45f4-9fba-20a0c09c8b96">
+        <omgdc:Bounds x="15.0" y="-55.0" width="95.0" height="60.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-df8c4963-fa60-44b1-9c53-41081d45bad1" bpmnElement="sid-f065bd60-0abe-4ed5-a2fe-dad2dcf6ab99">
+        <omgdc:Bounds x="160.0" y="-40.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-470e3267-e895-4197-ad25-651904d39f81" bpmnElement="sid-16eebc5f-7f79-4efb-a32b-8eb46ad8c677">
+        <omgdi:waypoint x="-40.0" y="-25.0"/>
+        <omgdi:waypoint x="15.0" y="-25.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-bff90a4b-55f6-440d-8037-0a9cb7695825" bpmnElement="sid-6348a8a8-a10b-4b07-82c0-f82f4ad2be83">
+        <omgdi:waypoint x="110.0" y="-25.0"/>
+        <omgdi:waypoint x="160.0" y="-25.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

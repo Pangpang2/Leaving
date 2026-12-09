@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.activiti.org/processdef">
+  <process id="MDPMobile" name="MDP (Mobile Only)" isExecutable="true">
+    <startEvent id="sid-4ea2e1fc-834b-4e64-814e-3d4d3e611879">
+      <outgoing>Flow_0qglojj</outgoing>
+    </startEvent>
+    <userTask id="sid-450d2775-d520-4639-832c-54392b6d083e" name="Create MySupport Ticket" activiti:assignee="${self}">
+      <incoming>Flow_0qglojj</incoming>
+      <incoming>Flow_1xm8egv</incoming>
+      <outgoing>Flow_0x4zedn</outgoing>
+    </userTask>
+    <userTask id="sid-4fa33584-4f03-42d4-81d4-c7a09043d125" name="Support: MDP Check" activiti:candidateGroups="${'IT'.concat(groupSuffix)}">
+      <extensionElements>
+        <activiti:taskListener event="create" activiti:delegateExpression="${taskClaimListener}"/>
+      </extensionElements>
+      <incoming>Flow_0x4zedn</incoming>
+    </userTask>
+    <exclusiveGateway id="sid-a8479d7f-6d73-48ca-baf3-0ae9f2e75473">
+      <outgoing>Flow_07dvtu3</outgoing>
+    </exclusiveGateway>
+    <endEvent id="sid-19bd9b6e-4487-4693-9dc6-b6f5a7a21f5a">
+      <incoming>Flow_07dvtu3</incoming>
+    </endEvent>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-5b7abdf3-da25-4d87-9c32-8d9de2e07433" name="MDP Reject Notice">
+      <extensionElements>
+        <activiti:executionListener event="start" activiti:delegateExpression="${rejectListener}"/>
+        <activiti:field name="to">
+          <activiti:expression>${employeeMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:expression>Request rejected - ${name}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${rejectNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>utf-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+      <outgoing>Flow_1xm8egv</outgoing>
+    </serviceTask>
+    <sequenceFlow id="sid-25315aa7-80ab-4a8e-b5c7-0a631b13d088" sourceRef="sid-4fa33584-4f03-42d4-81d4-c7a09043d125" targetRef="sid-a8479d7f-6d73-48ca-baf3-0ae9f2e75473"/>
+    <sequenceFlow id="sid-8fff5791-0820-423a-a2ba-37a8bc8a3b18" sourceRef="sid-a8479d7f-6d73-48ca-baf3-0ae9f2e75473" targetRef="sid-5b7abdf3-da25-4d87-9c32-8d9de2e07433">
+      <conditionExpression xsi:type="tFormalExpression">${response=='reject'}</conditionExpression>
+    </sequenceFlow>
+    <boundaryEvent id="sid-fe6e602c-b3c8-4386-ba89-cca07d3a5dd1" attachedToRef="sid-4fa33584-4f03-42d4-81d4-c7a09043d125" name="IT Check Remind" cancelActivity="false">
+      <timerEventDefinition>
+        <timeCycle>${remindTimeCycle}</timeCycle>
+      </timerEventDefinition>
+    </boundaryEvent>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-dd6bd62d-e9a1-42e7-a6f5-02ef6d9d4eb7" name="IT Check Remind Mail">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${supportMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:string>Reminder: Your task is overdue in Digital Checklist System</activiti:string>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${remindNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>UTF-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-8ed88869-9803-4e9b-b02d-d9b3c8858f4b" sourceRef="sid-fe6e602c-b3c8-4386-ba89-cca07d3a5dd1" targetRef="sid-dd6bd62d-e9a1-42e7-a6f5-02ef6d9d4eb7"/>
+    <sequenceFlow id="Flow_0qglojj" sourceRef="sid-4ea2e1fc-834b-4e64-814e-3d4d3e611879" targetRef="sid-450d2775-d520-4639-832c-54392b6d083e"/>
+    <sequenceFlow id="Flow_1xm8egv" sourceRef="sid-5b7abdf3-da25-4d87-9c32-8d9de2e07433" targetRef="sid-450d2775-d520-4639-832c-54392b6d083e"/>
+    <sequenceFlow id="Flow_07dvtu3" sourceRef="sid-a8479d7f-6d73-48ca-baf3-0ae9f2e75473" targetRef="sid-19bd9b6e-4487-4693-9dc6-b6f5a7a21f5a">
+      <conditionExpression xsi:type="tFormalExpression">${response=='approve'}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0x4zedn" sourceRef="sid-450d2775-d520-4639-832c-54392b6d083e" targetRef="sid-4fa33584-4f03-42d4-81d4-c7a09043d125"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_MDPPC">
+    <bpmndi:BPMNPlane id="BPMNPlane_MDPPC" bpmnElement="MDPMobile">
+      <bpmndi:BPMNShape id="shape-b13c9eaf-2d44-4c8e-8ea9-1aed5efedac8" bpmnElement="sid-4ea2e1fc-834b-4e64-814e-3d4d3e611879">
+        <omgdc:Bounds x="-175" y="-10" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-a4a065cc-121e-42db-855c-943703c3a360" bpmnElement="sid-450d2775-d520-4639-832c-54392b6d083e">
+        <omgdc:Bounds x="-75" y="-35" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-cada2684-f99f-4f92-ac84-ad782c547004" bpmnElement="sid-4fa33584-4f03-42d4-81d4-c7a09043d125">
+        <omgdc:Bounds x="160" y="-35" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-270cf3b2-00b3-4b90-af7f-8c60d3e94b11" bpmnElement="sid-a8479d7f-6d73-48ca-baf3-0ae9f2e75473" isMarkerVisible="true">
+        <omgdc:Bounds x="420" y="40" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-99135054-2af7-4cb1-807a-0d5d11672323" bpmnElement="sid-19bd9b6e-4487-4693-9dc6-b6f5a7a21f5a">
+        <omgdc:Bounds x="635" y="45" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-59bba1b5-6527-401d-abb3-0fc50703f6f6" bpmnElement="sid-5b7abdf3-da25-4d87-9c32-8d9de2e07433">
+        <omgdc:Bounds x="245" y="250" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-4a25c082-efdd-4bf4-977d-863a2a6f763c" bpmnElement="sid-fe6e602c-b3c8-4386-ba89-cca07d3a5dd1">
+        <omgdc:Bounds x="197" y="32" width="30" height="30"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="170" y="62" width="85" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-c72c7b9b-5de2-4b05-9830-dca4d74017d4" bpmnElement="sid-dd6bd62d-e9a1-42e7-a6f5-02ef6d9d4eb7">
+        <omgdc:Bounds x="90" y="105" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-436e7c21-807b-4938-bae1-c95212dff3c0" bpmnElement="sid-25315aa7-80ab-4a8e-b5c7-0a631b13d088">
+        <omgdi:waypoint x="260" y="5"/>
+        <omgdi:waypoint x="440" y="5"/>
+        <omgdi:waypoint x="440" y="40"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-b7d64a39-e134-4acf-a461-ea1fe864d15d" bpmnElement="sid-8fff5791-0820-423a-a2ba-37a8bc8a3b18">
+        <omgdi:waypoint x="440" y="80"/>
+        <omgdi:waypoint x="440.00003" y="290.00003"/>
+        <omgdi:waypoint x="345" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-49573b97-8b1b-4e5d-8823-49c6e1723cb3" bpmnElement="sid-8ed88869-9803-4e9b-b02d-d9b3c8858f4b">
+        <omgdi:waypoint x="212" y="62"/>
+        <omgdi:waypoint x="212" y="145"/>
+        <omgdi:waypoint x="190" y="145"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qglojj_di" bpmnElement="Flow_0qglojj">
+        <omgdi:waypoint x="-145" y="5"/>
+        <omgdi:waypoint x="-75" y="5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1xm8egv_di" bpmnElement="Flow_1xm8egv">
+        <omgdi:waypoint x="245" y="290"/>
+        <omgdi:waypoint x="-25" y="290"/>
+        <omgdi:waypoint x="-25" y="45"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07dvtu3_di" bpmnElement="Flow_07dvtu3">
+        <omgdi:waypoint x="460" y="60"/>
+        <omgdi:waypoint x="635" y="60"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0x4zedn_di" bpmnElement="Flow_0x4zedn">
+        <omgdi:waypoint x="25" y="5"/>
+        <omgdi:waypoint x="160" y="5"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="AUTO_DIAGRAM_MDPMobile">
+    <bpmndi:BPMNPlane id="AUTO_PLANE_MDPMobile" bpmnElement="MDPMobile">
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-4ea2e1fc-834b-4e64-814e-3d4d3e611879" bpmnElement="sid-4ea2e1fc-834b-4e64-814e-3d4d3e611879">
+        <omgdc:Bounds x="262" y="164" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-19bd9b6e-4487-4693-9dc6-b6f5a7a21f5a" bpmnElement="sid-19bd9b6e-4487-4693-9dc6-b6f5a7a21f5a">
+        <omgdc:Bounds x="1040" y="283.33334" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-fe6e602c-b3c8-4386-ba89-cca07d3a5dd1" bpmnElement="sid-fe6e602c-b3c8-4386-ba89-cca07d3a5dd1">
+        <omgdc:Bounds x="660" y="131.66667" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-450d2775-d520-4639-832c-54392b6d083e" bpmnElement="sid-450d2775-d520-4639-832c-54392b6d083e">
+        <omgdc:Bounds x="323" y="12" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-4fa33584-4f03-42d4-81d4-c7a09043d125" bpmnElement="sid-4fa33584-4f03-42d4-81d4-c7a09043d125">
+        <omgdc:Bounds x="558" y="123" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-5b7abdf3-da25-4d87-9c32-8d9de2e07433" bpmnElement="sid-5b7abdf3-da25-4d87-9c32-8d9de2e07433">
+        <omgdc:Bounds x="993" y="17" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-dd6bd62d-e9a1-42e7-a6f5-02ef6d9d4eb7" bpmnElement="sid-dd6bd62d-e9a1-42e7-a6f5-02ef6d9d4eb7">
+        <omgdc:Bounds x="758" y="109.666664" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AUTO_SHAPE_MDPMobile_sid-a8479d7f-6d73-48ca-baf3-0ae9f2e75473" bpmnElement="sid-a8479d7f-6d73-48ca-baf3-0ae9f2e75473">
+        <omgdc:Bounds x="824.6667" y="269.66666" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="AUTO_EDGE_MDPMobile_sid-14e32f4f-858b-464a-86b2-46ea7ac690b1">
+        <omgdi:waypoint x="298" y="182"/>
+        <omgdi:waypoint x="558" y="183"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AUTO_EDGE_MDPMobile_sid-bacd0686-9260-4664-80ca-fdfa49b33d3c">
+        <omgdi:waypoint x="382.99997" y="91.99999"/>
+        <omgdi:waypoint x="383.00003" y="142.99998"/>
+        <omgdi:waypoint x="558" y="142.99998"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AUTO_EDGE_MDPMobile_sid-25315aa7-80ab-4a8e-b5c7-0a631b13d088" bpmnElement="sid-25315aa7-80ab-4a8e-b5c7-0a631b13d088">
+        <omgdi:waypoint x="678" y="176.33333"/>
+        <omgdi:waypoint x="688" y="176.33333"/>
+        <omgdi:waypoint x="688" y="294.66666"/>
+        <omgdi:waypoint x="824.6667" y="294.66666"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AUTO_EDGE_MDPMobile_sid-72ae82dd-ad2c-4547-a230-a28cad0b7de1">
+        <omgdi:waypoint x="874.6667" y="303"/>
+        <omgdi:waypoint x="1040" y="301.3333"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AUTO_EDGE_MDPMobile_sid-8fff5791-0820-423a-a2ba-37a8bc8a3b18" bpmnElement="sid-8fff5791-0820-423a-a2ba-37a8bc8a3b18">
+        <omgdi:waypoint x="874.6667" y="286.33334"/>
+        <omgdi:waypoint x="928" y="286.33334"/>
+        <omgdi:waypoint x="928" y="70.333336"/>
+        <omgdi:waypoint x="993" y="70.333336"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AUTO_EDGE_MDPMobile_sid-8ce01d2b-7bd9-4e19-bc90-a8a47787a762">
+        <omgdi:waypoint x="993" y="43.666664"/>
+        <omgdi:waypoint x="443" y="38.666664"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AUTO_EDGE_MDPMobile_sid-8ed88869-9803-4e9b-b02d-d9b3c8858f4b" bpmnElement="sid-8ed88869-9803-4e9b-b02d-d9b3c8858f4b">
+        <omgdi:waypoint x="696" y="149.66667"/>
+        <omgdi:waypoint x="758" y="149.66667"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

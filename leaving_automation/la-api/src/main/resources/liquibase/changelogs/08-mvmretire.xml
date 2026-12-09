@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="create table team user" author="Justin Jia">
+        <update tableName="LA_MODULE_INFO">
+            <column name="attachment" valueBoolean="true" />
+            <column name="configurable" valueBoolean="true" />
+            <where>processId = 'SimOnly'</where>
+        </update>
+        <update tableName="LA_MODULE_INFO">
+            <column name="name" value="Computer" />
+            <where>processId = 'MDPPC'</where>
+        </update>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="MDPMobile" />
+            <column name="category" value="Office Facilities Return" />
+            <column name="name" value="Mobile Device Pack" />
+            <column name="order" valueNumeric="16" />
+            <column name="supportRoles" value="it" />
+            <column name="attachment" valueBoolean="false" />
+            <column name="configurable" valueBoolean="true" />
+            <column name="remindTime" value="R2/PT48H" />
+            <column name="allowPending" valueBoolean="false" />
+        </insert>
+    </changeSet>
+</databaseChangeLog>

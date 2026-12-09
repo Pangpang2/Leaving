@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="resign letter update - 20260701" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="Resignation Letter&lt;br/&gt;辞职信&lt;br/&gt;&lt;br/&gt;cropName, EID cropId, ID Num. idNum. Due to personal reason, I hereby apply for resignation, expecting my last working day at Ericsson China will be lastWorkingDate.&lt;br/&gt;本人 name，EID cropId，证件号idNum，现因个人原因申请辞职，申请在爱立信中国的最后工作日为lastWorkingDate。&lt;br/&gt;&lt;br/&gt;Requested By (申请人): name    signature&lt;br/&gt;Submission Date (提交日期): noticedDate" />
+            <where>contentKey = 'letter'</where>>
+        </update>
+    </changeSet>
+</databaseChangeLog>

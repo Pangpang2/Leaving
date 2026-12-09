@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="default reminders" author="Justin Jia">
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="1-china" />
+            <column name="content" value="所有检查项全部完成后方可提交" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="1-hongkong" />
+            <column name="content" value="所有檢查項全部完成後方可提交" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="1-taiwan" />
+            <column name="content" value="所有檢查項全部完成後方可提交" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="1-japan" />
+            <column name="content" value="すべての小切手は、完了後にのみ提出できます" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="1-korea" />
+            <column name="content" value="모든 수표는 완료된 후에만 제출할 수 있습니다" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="2-china" />
+            <column name="content" value="所有检查项全部完成后方可提交" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="2-hongkong" />
+            <column name="content" value="所有檢查項全部完成後方可提交" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="2-taiwan" />
+            <column name="content" value="所有檢查項全部完成後方可提交" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="2-japan" />
+            <column name="content" value="すべての小切手は、完了後にのみ提出できます" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="2-korea" />
+            <column name="content" value="모든 수표는 완료된 후에만 제출할 수 있습니다" />
+        </insert>
+    </changeSet>
+    <changeSet id="default privacy" author="Justin Jia">
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="privacy" />
+            <column name="content" value="Privacy Notice 隐私提示" />
+        </insert>
+    </changeSet>
+    <changeSet id="modules - letter, handover" author="Justin Jia">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="ResignationLetter" />
+            <column name="name" value="Resignation Letter" />
+            <column name="category" value="Submission" />
+            <column name="order" valueNumeric="0" />
+            <column name="supportRoles" value="manager" />
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="Handover" />
+            <column name="name" value="Tasks Transfer" />
+            <column name="category" value="Handover" />
+            <column name="order" valueNumeric="1" />
+            <column name="supportRoles" value="manager" />
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="2"/>
+            <column name="propertyKey" value="employeeCity"/>
+            <column name="propertyValue" value="${employee.getCity}"/>
+        </insert>
+    </changeSet>
+    <changeSet id="modules - binding, pending leaving, furniture" author="Raymond Ruan">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="BindingAgreement"/>
+            <column name="category" value="Handover"/>
+            <column name="name" value="Binding Agreement"/>
+            <column name="order" valueNumeric="3" />
+            <column name="supportRoles" value="hr"/>
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="PendingLeave"/>
+            <column name="category" value="Handover"/>
+            <column name="name" value="Pending Leave"/>
+            <column name="order" valueNumeric="4" />
+            <column name="supportRoles" value="hr,manager"/>
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="Furniture"/>
+            <column name="category" value="CleanUp"/>
+            <column name="name" value="Furniture"/>
+            <column name="order" valueNumeric="7" />
+            <column name="supportRoles" value="manager,gctc"/>
+            <column name="attachment" valueBoolean="true" />
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="3"/>
+            <column name="propertyKey" value="managerMail"/>
+            <column name="propertyValue" value="${manager.getCropEmail}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="4"/>
+            <column name="propertyKey" value="managerMail"/>
+            <column name="propertyValue" value="${manager.getCropEmail}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="5"/>
+            <column name="propertyKey" value="managerMail"/>
+            <column name="propertyValue" value="${manager.getCropEmail}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="5" />
+            <column name="propertyKey" value="lastWorkingDate" />
+            <column name="propertyValue" value="${request.getLastWorkingDate}" />
+        </insert>
+    </changeSet>
+    <changeSet id="modules - stock" author="Peter Zou">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="StockManagement"/>
+            <column name="category" value="Handover"/>
+            <column name="name" value="Stock Management"/>
+            <column name="order" valueNumeric="2" />
+            <column name="supportRoles" value=""/>
+        </insert>
+    </changeSet>
+    <changeSet id="modules - air tickets, service invention" author="Justin Jia">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="AirTicket"/>
+            <column name="category" value="Cleanup"/>
+            <column name="name" value="Air Tickets"/>
+            <column name="order" valueNumeric="5" />
+            <column name="supportRoles" value=""/>
+            <column name="attachment" valueBoolean="true" />
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="ServiceInvention"/>
+            <column name="category" value="Agreement"/>
+            <column name="name" value="Service Invention"/>
+            <column name="order" valueNumeric="16" />
+            <column name="supportRoles" value=""/>
+        </insert>
+    </changeSet>
+    <changeSet id="modules - work injury,travel expense,simOnly,foreign local hire" author="Raymond Ruan">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="WorkInjury"/>
+            <column name="category" value="Cleanup"/>
+            <column name="name" value="Work Injury"/>
+            <column name="order" valueNumeric="9" />
+            <column name="supportRoles" value="fesco"/>
+            <column name="attachment" valueBoolean="true" />
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="TravelExpense"/>
+            <column name="category" value="Cleanup"/>
+            <column name="name" value="Travel &amp; Expense"/>
+            <column name="order" valueNumeric="6" />
+            <column name="supportRoles" value="t&amp;e"/>
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="ForeignLocalHire"/>
+            <column name="category" value="Cleanup"/>
+            <column name="name" value="Foreign Local Hire"/>
+            <column name="order" valueNumeric="8" />
+            <column name="supportRoles" value="etc,fesco"/>
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="SimOnly"/>
+            <column name="category" value="ReturnBack"/>
+            <column name="name" value="SIM-ONLY"/>
+            <column name="order" valueNumeric="11" />
+            <column name="supportRoles" value="las"/>
+            <column name="configurable" valueBoolean="False" />
+        </insert>
+    </changeSet>
+    <changeSet id="modules - residence permit" author="Justin Jia">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="Residence"/>
+            <column name="category" value="Cleanup"/>
+            <column name="name" value="Residence Permit"/>
+            <column name="order" valueNumeric="10" />
+            <column name="supportRoles" value="fesco"/>
+            <column name="configurable" valueBoolean="False" />
+        </insert>
+    </changeSet>
+    <changeSet id="modules - Locker, Park, and Badge" author="Justin Jia">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="LockerNumber"/>
+            <column name="category" value="ReturnBack"/>
+            <column name="name" value="Locker Number"/>
+            <column name="order" valueNumeric="12" />
+            <column name="supportRoles" value="refm"/>
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="ParkCardReturn"/>
+            <column name="category" value="ReturnBack"/>
+            <column name="name" value="Parking Card"/>
+            <column name="order" valueNumeric="13" />
+            <column name="supportRoles" value="refm"/>
+            <column name="configurable" valueBoolean="False" />
+        </insert>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="IDBadgeReturn"/>
+            <column name="category" value="ReturnBack"/>
+            <column name="name" value="ID Badge"/>
+            <column name="order" valueNumeric="14" />
+            <column name="supportRoles" value="refm"/>
+        </insert>
+    </changeSet>
+    <changeSet id="modules - MDP and PC" author="Justin Jia">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="MDPPC"/>
+            <column name="category" value="ReturnBack"/>
+            <column name="name" value="Phone Pack &amp; PC"/>
+            <column name="order" valueNumeric="15" />
+            <column name="supportRoles" value="it"/>
+        </insert>
+    </changeSet>
+    <changeSet id="modules - post submit" author="Justin Jia">
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="PostSubmit"/>
+            <column name="category" value="Post Submit"/>
+            <column name="name" value="Remove &amp; E-Sign"/>
+            <column name="order" valueNumeric="18" />
+            <column name="supportRoles" value="manager,fesco"/>
+            <column name="attachment" valueBoolean="true" />
+            <column name="configurable" valueBoolean="False" />
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="18"/>
+            <column name="propertyKey" value="employeeName"/>
+            <column name="propertyValue" value="${employee.getName}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="18"/>
+            <column name="propertyKey" value="employeeIdNum"/>
+            <column name="propertyValue" value="${employee.getIdNum}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="18"/>
+            <column name="propertyKey" value="employeePhone"/>
+            <column name="propertyValue" value="${employee.getPhone}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="18"/>
+            <column name="propertyKey" value="employeeEmail"/>
+            <column name="propertyValue" value="${employee.getEmail}"/>
+        </insert>
+    </changeSet>
+    <changeSet id="service invention content" author="Justin Jia">
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="invention" />
+            <column name="content" value="Service Invention Policy" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="letter" />
+            <column name="content" value="Resignation Letter&lt;br/&gt;辞职信&lt;br/&gt;&lt;br/&gt;I cropName, EID cropId, ID Num. idNum, would like to offer my resignation, and requesting my last working day at Ericsson to be lastWorkingDate.&lt;br/&gt;我 name，EID cropId，证件号idNum，现提出离职，并申请在Ericsson的最后工作日期为lastWorkingDate。&lt;br/&gt;&lt;br/&gt;Requested By (申请人): name    signature&lt;br/&gt;Submit Date (申请日期): noticedDate" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="reject" />
+            <column name="content" value="&lt;p&gt;Your request for module has been rejected, please see their comments in &lt;a href=&quot;https://147.128.71.60/&quot; target=&quot;_blank&quot;&gt;Leaving Automation site&lt;/a&gt;." />
+        </insert>
+    </changeSet>
+    <changeSet id="add remindTime initial value" author="Raymond Ruan">
+        <update tableName="LA_MODULE_INFO">
+            <column name="remindTime" value="R2/PT48H" />
+        </update>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="contentKey" />
+            <column name="content" value="&lt;p&lt;Your have task of module need to finish, please find them in &lt;a href=&quot;https://147.128.71.60/&quot; target=&quot;_blank&quot;&gt;Leaving Automation site&lt;/a&gt;." />
+        </insert>
+    </changeSet>
+    <changeSet id="update long contents" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;This online leaving process will take you 2-3 working days to be finished. Please arrange your time to make sure to finish it before your last working day at Ericsson. In case of any questions or clarifications, please contact &lt;a href=&quot;mailto:hr.direct.mnea@ericsson.com&quot;&gt;HR Direct&lt;/a&gt;.&lt;/li&gt;&lt;li&gt;Except for PC &amp; Phone return, all check items can be worked in parallel.&lt;/li&gt;&lt;li&gt;After you submit this online process, please still wait for signing notifications sent from e-Signature tool to complete the signing task, after which the whole leaving process will be completed.&lt;/li&gt;&lt;li&gt;Your final payment, including salary of your leaving month, will be paid out within 2 months after all your leaving processes’ completion.&lt;/li&gt;&lt;li&gt;According to the guideline issued by National Archives Administration of China, some of your information and document you assigned during employment will be kept by company after termination.&lt;/li&gt;&lt;/ul&gt;" />
+            <where>contentKey = '1-china'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="The information on this page are for your reference and further actions, where is needed.&lt;br/&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Please acknowledge the Individual Income Tax related leaver notice in below link. Please download and save the document accordingly for your further reference after you leave Ericsson..&lt;/li&gt;&lt;li&gt;&lt;li&gt;Please refer to &quot;FESCO Termination Formalities Notice&quot; (&lt;FESCO离职手续办理通知&gt;) to complete the transfer formalities of Hukou (户口)、Personal File (个人档案)、党组织关系、social insurance, Housing Fund or Beijing Work and Residence Permit (北京市工作居住证), if applicable.&lt;/li&gt;&lt;li&gt;Please acknowledge that after the termination of employment or assignment for Ericsson, “ INDIVIDUAL CONFIDENTIALITY AND ACCESS UNDERTAKING” you signed with Ericsson will still be valid.&lt;/li&gt;&lt;li&gt;If you need to contact Ericsson People Function after leaving, please send email to hr.direct.mnea@ericsson.com.&lt;/li&gt;&lt;/ul&gt;&lt;!-- page break --&gt;Now please make sure to finish below steps to complete the whole leaving process.&lt;ul&gt;&lt;li&gt;Return your computer (including power adaptor &amp; other accessories) and company Mobile phone &amp; SIM card (Mobile Device Pack) with related accessories to IT Support.&lt;/li&gt;&lt;li&gt;Email/SMS notifications from Ericsson e-Signature tool will be generated to your personal email address and cellphone within 48 hours to sign below documents. Please finish the signing task as soon as you receive it.&lt;/li&gt;&lt;/ul&gt;" />
+            <where>contentKey = '2-china'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="During the leaving process, we will collect your name, national ID number/passport number, personal cellphone number, e-mail addresses, etc, for purpose of signing relevant documents via e-Signature tool. Ericsson will take appropriate measures to protect Personal Information in compliance with applicable privacy and data security laws and regulations. Your personal information provided will be processed in accordance with the &quot;Ericsson Employee Personal Information and Privacy Notice&quot; you signed with Ericsson.&lt;br/&gt;By accessing this Website, you acknowledge that you have read, understood and agreed to the above terms." />
+            <where>contentKey = 'privacy'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;h3&gt;Acknowledgement and Commitment of Service Inventions&lt;/h3&gt;&lt;p&gt;According to the relevant provisions of the Patent Law of the People's Republic of China and its implementation rules, an invention-creation made by an employee within one year after his/her demission in relation to his/her own work or the task assigned by the original employer shall be a service invention-creation, whose ownership shall belong to the original employer.&lt;/p&gt;&lt;p&gt;The signer of this Commitment acknowledges that he/she is aware of the above legal provisions. The signer promises to inform Ericsson in time if any invention is made related to his/her own work or assigned work in Ericsson within 1 year after leaving the Company.&lt;/p&gt;&lt;p&gt;The signer understands that if the service invention belongs to others without justified reasons, Ericsson will have the right to take legal measures to protect its rights and interests as necessary.&lt;/p&gt;" />
+            <where>contentKey = 'invention'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&lt;Your have task of module need to finish, please find them in &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt;." />
+            <where>contentKey = 'reject'</where>
+        </update>
+        <delete tableName="LA_CONTENT_LONG">
+            <where>contentKey = 'contentKey'</where>
+        </delete>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="overdue" />
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;This is an email to notify that you have overdue tasks for the leaving process of the following employee. Please visit the &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt;, and take necessary actions as soon as you can.&lt;/p&gt;&lt;p&gt;Thank you for your support!&lt;/p&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="employeeNotice" />
+            <column name="content" value="&lt;p&gt;Dear Colleague,&lt;/p&gt;&lt;p&gt;Leaving request has been triggered for you. Please follow below instructions to complete the leaving process before lastWorkingDate.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Step 1: Please logon &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; to finish the online checklist.&lt;/li&gt;&lt;li&gt;Step 2: Please return your PC &amp; Mobile pack to IT support after you finish step 1.&lt;/li&gt;&lt;li&gt;Step 3: Please check your personal mobile &amp; mailbox to sign on the checklist and termination certificate sent from e-Signature Tool.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;If your last working date is changed or the termination is cancelled, or you have any inquery about leaving process, please contact HR Direct. For more information about leaving process, please visit &lt;a href=&quot;https://internal.ericsson.com/answer/6004/rnea-leaving-and-transfer?topic=answer&quot; target=&quot;_blank&quot;&gt;Leaving Process (Mainland China) - Internal (ericsson.com)&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Thanks for your support and cooperation&lt;/p&gt;&lt;br/&gt;&lt;p&gt;We wish you all the best in the future!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="supportNotice" />
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;Please be informed that a new leaving request has been triggered for below employee.&lt;/p&gt;&lt;p&gt;Please process the leaving actions accordingly through &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; and give your confirmation.&lt;/p&gt;&lt;table class=&quot;table table-bordered&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;If you have any inquery about leaving process, please contact HR Direct.&lt;/p&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+    <changeSet id="add content notice error" author="Justin Jia">
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="notifyError" />
+            <column name="content" value="&lt;p&gt;Hi Admin,&lt;/p&gt;&lt;p&gt;Please be informed that a new leaving request has been triggered as below but failed to process. Please double check!&lt;/p&gt;&lt;p&gt;Request details: requestDetails.&lt;/p&gt;&lt;p&gt;Error occurred: errorMessage.&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+    <changeSet id="add missing vars for MVM check" author="Justin Jia">
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="12"/>
+            <column name="propertyKey" value="type"/>
+            <column name="propertyValue" valueNumeric="1"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="17"/>
+            <column name="propertyKey" value="type"/>
+            <column name="propertyValue" valueNumeric="2"/>
+        </insert>
+    </changeSet>
+    <changeSet id="split FLH module" author="Justin Jia">
+        <update tableName="LA_MODULE_INFO">
+            <column name="name" value="FLH: Return Work Permit" />
+            <column name="supportRoles" value="etc" />
+            <where>processId = 'ForeignLocalHire'</where>
+        </update>
+        <insert tableName="LA_MODULE_INFO">
+            <column name="processId" value="Pension"/>
+            <column name="category" value="Cleanup"/>
+            <column name="name" value="FLH: Pension Settlement"/>
+            <column name="order" valueNumeric="8" />
+            <column name="supportRoles" value="fesco"/>
+            <column name="remindTime" value="R2/PT48H" />
+        </insert>
+    </changeSet>
+    <changeSet id="split overdue template" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;This is an email to notify that you have overdue tasks for the leaving process of the following employee. Please visit the &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt;, and take necessary actions as soon as you can.&lt;/p&gt;&lt;p&gt;Thank you for your support!&lt;/p&gt;" />
+            <where>contentKey = 'overdue'</where>
+        </update>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="overdueTable" />
+            <column name="content" value="&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+    <changeSet id="add manager email" author="Raymond Ruan">
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="1"/>
+            <column name="propertyKey" value="managerMail"/>
+            <column name="propertyValue" value="${manager.getCropEmail}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="2"/>
+            <column name="propertyKey" value="managerMail"/>
+            <column name="propertyValue" value="${manager.getCropEmail}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="18"/>
+            <column name="propertyKey" value="managerMail"/>
+            <column name="propertyValue" value="${manager.getCropEmail}"/>
+        </insert>
+    </changeSet>
+    <changeSet id="add task notice and delegate reminder" author="Justin Jia">
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="taskNoticeTemplate" />
+            <column name="content" value="Task notice" />
+        </insert>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="delegate" />
+            <column name="content" value="Delegate reminder" />
+        </insert>
+    </changeSet>
+    <changeSet id="update notice templates" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Dear Colleague,&lt;/p&gt;&lt;p&gt;The checkout request has been triggered for you. Please follow below instructions to complete the checkout process before lastWorkingDate.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Step 1: Please logon &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; to finish the online checklist.&lt;/li&gt;&lt;li&gt;Step 2: Please return your PC &amp; Mobile pack to IT support after you finish step 1.&lt;/li&gt;&lt;li&gt;Step 3: &lt;b&gt;For local employees:&lt;/b&gt; please check signing notification sent from e-Signature Tool on your personal mobile to sign on the checklist and termination certificate. &lt;b&gt;For FLH employees:&lt;/b&gt; please go to Fesco Support onsite to get paper checklist and termination certificate.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;If your last working date is changed or the termination is cancelled, or you have any inquery about leaving process, please contact &lt;a href=&quot;mailto:hr.direct.mnea@ericsson.com&quot; rel=&quot;nofollow&quot;&gt;HR Direct&lt;/a&gt;. For more information about leaving process, please visit &lt;a href=&quot;https://internal.ericsson.com/answer/6004/rnea-leaving-and-transfer?topic=answer&quot; target=&quot;_blank&quot;&gt;Leaving Process (Mainland China) - Internal (ericsson.com)&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Thanks for your support and cooperation&lt;/p&gt;&lt;br/&gt;&lt;p&gt;We wish you all the best in the future!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+            <where>contentKey = 'employeeNotice'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;Please be informed that a new checkout request has been triggered for below employee.&lt;/p&gt;&lt;table class=&quot;table table-bordered&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;If you are the approver of below items, please login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; to approve/reject within lead time.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Pending leave&lt;/li&gt;&lt;li&gt;Binding agreement&lt;/li&gt;&lt;li&gt;Finance personal account&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;For manager and approvers of other items, please wait for employee's actions first.&lt;/p&gt;&lt;p&gt;You will receive a notification email when employee submits checkout request of corresponding items for your approval.&lt;/p&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+            <where>contentKey = 'supportNotice'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;One checkout request has been submitted by employeeName (cropId).&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Request details&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Item name: checkItem&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Action Needed&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Please login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; by using Corporate email and LAN password.&lt;/li&gt;&lt;li&gt;Go to &lt;b&gt;&quot;Task List&quot;&lt;/b&gt; and find the employee.&lt;/li&gt;&lt;li&gt;Go to the employee's request and find the item that needs your approval.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Approve/Reject&lt;/b&gt; the item and &lt;b&gt;&quot;Submit&quot;&lt;/b&gt; within lead time.&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Thanks!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Service MNEA&lt;/p&gt;" />
+            <where>contentKey = 'taskNoticeTemplate'</where>
+        </update>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="empPostNotice" />
+            <column name="content" value="&lt;p&gt;Dear Colleague,&lt;/p&gt;&lt;p&gt;Your leaving checklist has been submitted successfully!&lt;/p&gt;&lt;p&gt;Next step please &lt;b&gt;Return your computer&lt;/b&gt; (including power adapter &amp; other accessories) and &lt;b&gt;compoany Mobile phone &amp; SIM card (Mobile Device Pack)&lt;/b&gt; with related accessories to IT Support.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;For employees of BJ, SH, NJ, GZ, XA, DL and CD, please contact &lt;a href=&quot;https://ericsson.sharepoint.com/sites/LocalIT/SitePages/Common Pages/On-site-Support-Location-List.aspx&quot; target=&quot;_blank&quot;&gt;Local IT Support&lt;/a&gt;.&lt;/li&gt;&lt;li&gt;For employees of other locations, please contact &lt;a href=&quot;https://teams.microsoft.com/l/channel/19%3a1_2-jHjrP6vSM5d1yU8uOz_X6FDiJ974qX1OoQfx4EU1%40thread.tacv2/General?groupId=efe23da7-364b-490a-b518-ac13da1fc606&amp;tenantId=92e84ceb-fbfd-47ab-be52-080c6b87953f&quot; target=&quot;_blank&quot;&gt;Remote IT Support&lt;/a&gt;.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;After your returning of computer and Mobile Device Pack is confirmed:&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;&lt;b&gt;For local employees:&lt;/b&gt; the completed checklist and termination certificate will be send out to your personal mobile through e-Signature tool for confirmation and signing. Please finish signing as soon as you receive it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;For FLH employees:&lt;/b&gt; please contact Fesco Support onsite to get paper checklist and termination certificate.&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Best Regards,&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+    <changeSet id="add mvm target" author="Justin Jia">
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="12"/>
+            <column name="propertyKey" value="mvmTarget"/>
+            <column name="propertyValue" value="${employee.getCropId}"/>
+        </insert>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="17"/>
+            <column name="propertyKey" value="mvmTarget"/>
+            <column name="propertyValue" value="${employee.getCropId}"/>
+        </insert>
+    </changeSet>
+    <changeSet id="update notice templates 2" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Dear Colleague,&lt;/p&gt;&lt;p&gt;The checkout request has been triggered for you. Please follow below instructions to complete the checkout process before lastWorkingDate.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Step 1: Please logon &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; to finish the online checklist.&lt;/li&gt;&lt;li&gt;Step 2: Please return your PC &amp; Mobile pack to IT support after you finish step 1.&lt;/li&gt;&lt;li&gt;Step 3: &lt;b&gt;For local employees:&lt;/b&gt; please check signing notification sent from e-Signature Tool on your personal mobile to sign on the checklist and termination certificate. &lt;b&gt;For FLH employees:&lt;/b&gt; please go to Fesco Support onsite to get paper checklist and termination certificate.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;If your last working date is changed or the termination is cancelled, or you have any inquery about leaving process, please contact &lt;a href=&quot;mailto:hr.direct.mnea@ericsson.com&quot; rel=&quot;nofollow&quot;&gt;HR Direct&lt;/a&gt;. For more information about leaving process, please visit &lt;a href=&quot;https://internal.ericsson.com/answer/6004/rnea-leaving-and-transfer?topic=answer&quot; target=&quot;_blank&quot;&gt;Leaving Process (Mainland China) - Internal (ericsson.com)&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Thanks for your support and cooperation&lt;/p&gt;&lt;br/&gt;&lt;p&gt;We wish you all the best in the future!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'employeeNotice'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;Please be informed that a new checkout request has been triggered for below employee.&lt;/p&gt;&lt;table class=&quot;table table-bordered&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;If you are the approver of below items, please login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; to approve/reject within lead time.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Pending leave&lt;/li&gt;&lt;li&gt;Binding agreement&lt;/li&gt;&lt;li&gt;Finance personal account&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;For manager and approvers of other items, please wait for employee's actions first.&lt;/p&gt;&lt;p&gt;You will receive a notification email when employee submits checkout request of corresponding items for your approval.&lt;/p&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'supportNotice'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Admin,&lt;/p&gt;&lt;p&gt;Please be informed that a new leaving request has been triggered as below but failed to process. Please double check!&lt;/p&gt;&lt;p&gt;Request details: requestDetails.&lt;/p&gt;&lt;p&gt;Error occurred: errorMessage.&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'notifyError'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'overdueTable'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;One checkout request has been submitted by employeeName (cropId).&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Request details&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Item name: checkItem&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Action Needed&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Please login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; by using Corporate email and LAN password.&lt;/li&gt;&lt;li&gt;Go to &lt;b&gt;&quot;Task List&quot;&lt;/b&gt; and find the employee.&lt;/li&gt;&lt;li&gt;Click &lt;b&gt;&quot;View&quot;&lt;/b&gt; to go to the employee's request and find the item that needs your approval.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Approve/Reject&lt;/b&gt; the item within lead time.&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Thanks!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'taskNoticeTemplate'</where>
+        </update>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="mgrPostNotice" />
+            <column name="content" value="&lt;p&gt;Dear Manager,&lt;/p&gt;&lt;p&gt;The leaving checklist has been submitted by employeeName (cropId).&lt;/p&gt;&lt;p&gt;Please remember to remove all products for this employee in &lt;a href=&quot;https://ericsson-dwp.onbmc.com/dwp/app/#/page/49fdkxfa&quot; target=&quot;_blank&quot;&gt;My Support &amp; Services&lt;/a&gt; one day after his/her last working day.&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Reference&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;How to Remove products on behalf of other users?&lt;br/&gt;&lt;a href=&quot;https://ericsson-smartit.onbmc.com/smartit/app/#/knowledge/AGGJI7F9EXNUIAPRXR67PRA3F7MBJX&quot; target=&quot;_blank&quot;&gt;Smart IT Universal Client 22.1.07 | Knowledge (onbmc.com)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Best Regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+    <changeSet id="update reject templates" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Dear Colleague,&lt;/p&gt;&lt;p&gt;Please note that one of your checkout requests has been rejected.&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Request details&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Item name: checkItem&lt;/li&gt;&lt;li&gt;Rejection comment: rejectComment&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Action Needed&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Please check &quot;Rejection comment&quot; above and take actions accordingly.&lt;/li&gt;&lt;li&gt;Login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; to re-submit request.&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Thanks&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'reject'</where>
+        </update>
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="plReject" />
+            <column name="content" value="&lt;p&gt;&lt;b&gt;Dear Colleague,&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please note that your checkout request of &lt;b&gt;&quot;pending leave&quot;&lt;/b&gt; has been rejected due to below reasons.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Rejection comment: rejectComment&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;&lt;b&gt;Dear Manager,&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please note that there are still leave application from the subjected employee that are pending your approval. Please take actions as below:&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Go to &lt;a href=&quot;https://ep.ss.sw.ericsson.se/irj/portal&quot; target=&quot;_blank&quot;&gt;MSS&lt;/a&gt; to approve all pending leaves for subjected employee.&lt;/li&gt;&lt;li&gt;Login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;MNEA Leaving Automation System&lt;/a&gt; after approval is done.&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Go to &lt;b&gt;&quot;Task List&quot;&lt;/b&gt; and find the employee.&lt;/li&gt;&lt;li&gt;Click &lt;b&gt;&quot;View&quot;&lt;/b&gt; and find the item of &lt;b&gt;&quot;pending leave&quot;&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Click &lt;b&gt;&quot;submit&quot;&lt;/b&gt; to send the request to approver for confirmation.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Thanks&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+    <changeSet id="update cancellation templates" author="Justin Jia">
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="cancellation" />
+            <column name="content" value="&lt;p&gt;Hi All&lt;/p&gt;&lt;p&gt;Please be informed that the checkout request has been cancelled for below employee.&lt;/p&gt;&lt;table class=&quot;table table-bordered&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;If you have any inquiries about the cancellation, please contact &lt;a href=&quot;mailto:hr.direct.mnea@ericsson.com&quot; rel=&quot;nofollow&quot;&gt;HR Direct&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+</databaseChangeLog>

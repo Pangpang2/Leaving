@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="NoticeReceived" name="Notice Received" isExecutable="true">
+    <startEvent id="sid-532a8955-4cdc-490f-82d9-2fafe3f08749"/>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-7f2e1c37-c4c5-4ada-b2e6-3e94870b9bea" name="Employee Email">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${employeeEmail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="cc">
+          <activiti:string>people.services.mnea@ericsson.com</activiti:string>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:expression>Leaving Notice - ${name}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${employeeTemplate}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>utf-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <endEvent id="sid-c5ffc433-059b-4d98-9614-52d41d85cae8"/>
+    <parallelGateway id="sid-b5d7e7ea-c2a1-4c9b-98b9-f09e4891ca13"/>
+    <sequenceFlow id="sid-defe148b-bf8a-4111-8986-6cfa22b7b2bc" sourceRef="sid-532a8955-4cdc-490f-82d9-2fafe3f08749" targetRef="sid-b5d7e7ea-c2a1-4c9b-98b9-f09e4891ca13"/>
+    <sequenceFlow id="sid-f69a0b57-2dd7-436b-b5a2-5338b7b6ff0d" sourceRef="sid-b5d7e7ea-c2a1-4c9b-98b9-f09e4891ca13" targetRef="sid-7f2e1c37-c4c5-4ada-b2e6-3e94870b9bea">
+      <conditionExpression xsi:type="tFormalExpression"/>
+    </sequenceFlow>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-2fb15e84-f971-4c14-be8e-e8adf8b1c824" name="Support Email">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${supportEmail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:expression>Leave Notice - ${name}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${supportTemplate}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>utf-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-db3c952a-9c80-43ee-a7ee-6ca49ccd64e5" sourceRef="sid-b5d7e7ea-c2a1-4c9b-98b9-f09e4891ca13" targetRef="sid-2fb15e84-f971-4c14-be8e-e8adf8b1c824">
+      <conditionExpression xsi:type="tFormalExpression"/>
+    </sequenceFlow>
+    <parallelGateway id="sid-2b5c9533-b123-4a5f-94ce-a3bfdd8f5b0a"/>
+    <sequenceFlow id="sid-e52d6b05-be57-4681-bace-52f09c391fec" sourceRef="sid-2b5c9533-b123-4a5f-94ce-a3bfdd8f5b0a" targetRef="sid-c5ffc433-059b-4d98-9614-52d41d85cae8">
+      <conditionExpression xsi:type="tFormalExpression"/>
+    </sequenceFlow>
+    <sequenceFlow id="sid-01763284-33ea-4c30-9704-b65d821979ff" sourceRef="sid-7f2e1c37-c4c5-4ada-b2e6-3e94870b9bea" targetRef="sid-2b5c9533-b123-4a5f-94ce-a3bfdd8f5b0a"/>
+    <sequenceFlow id="sid-8353b12d-dcbf-42df-930c-02bb0e01c137" sourceRef="sid-2fb15e84-f971-4c14-be8e-e8adf8b1c824" targetRef="sid-2b5c9533-b123-4a5f-94ce-a3bfdd8f5b0a"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_NoticeReceived">
+    <bpmndi:BPMNPlane bpmnElement="NoticeReceived" id="BPMNPlane_NoticeReceived">
+      <bpmndi:BPMNShape id="shape-feea6d57-f558-4a96-8110-2709628b91c2" bpmnElement="sid-532a8955-4cdc-490f-82d9-2fafe3f08749">
+        <omgdc:Bounds x="-370.0" y="-145.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-dfa9c4e5-d02d-4dc5-90bc-b337bad6fffe" bpmnElement="sid-7f2e1c37-c4c5-4ada-b2e6-3e94870b9bea">
+        <omgdc:Bounds x="-225.0" y="-250.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-6769ef89-1033-4ae7-8acb-ebe73ed9d508" bpmnElement="sid-c5ffc433-059b-4d98-9614-52d41d85cae8">
+        <omgdc:Bounds x="10.0" y="-145.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-0de3518f-a675-412f-8693-6b9516ea2b3b" bpmnElement="sid-b5d7e7ea-c2a1-4c9b-98b9-f09e4891ca13">
+        <omgdc:Bounds x="-300.0" y="-150.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-36a6c6c7-1142-4d15-b0bb-f04aff073d00" bpmnElement="sid-defe148b-bf8a-4111-8986-6cfa22b7b2bc">
+        <omgdi:waypoint x="-340.0" y="-130.0"/>
+        <omgdi:waypoint x="-300.0" y="-130.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-e43fa87a-3bd5-4c3f-a074-3ccaeb82efb5" bpmnElement="sid-f69a0b57-2dd7-436b-b5a2-5338b7b6ff0d">
+        <omgdi:waypoint x="-280.0" y="-150.0"/>
+        <omgdi:waypoint x="-225.0" y="-190.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-ef10fcb2-39b6-4303-81fc-ed11887f785f" bpmnElement="sid-2fb15e84-f971-4c14-be8e-e8adf8b1c824">
+        <omgdc:Bounds x="-225.0" y="-95.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-39237115-2979-4490-ad84-b550c4b9fec3" bpmnElement="sid-db3c952a-9c80-43ee-a7ee-6ca49ccd64e5">
+        <omgdi:waypoint x="-280.0" y="-110.0"/>
+        <omgdi:waypoint x="-225.0" y="-75.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-ff079ccb-21f1-4105-8756-96310815d8b8" bpmnElement="sid-2b5c9533-b123-4a5f-94ce-a3bfdd8f5b0a">
+        <omgdc:Bounds x="-70.0" y="-150.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-07bbe763-3902-40d0-87a8-10c7748c4530" bpmnElement="sid-e52d6b05-be57-4681-bace-52f09c391fec">
+        <omgdi:waypoint x="-30.0" y="-130.0"/>
+        <omgdi:waypoint x="10.0" y="-130.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-4c1ce72b-8c07-41d7-adc3-eb4bd8a326f6" bpmnElement="sid-01763284-33ea-4c30-9704-b65d821979ff">
+        <omgdi:waypoint x="-125.0" y="-190.0"/>
+        <omgdi:waypoint x="-50.0" y="-150.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-bb482c9f-604c-4568-9c73-971295c4646b" bpmnElement="sid-8353b12d-dcbf-42df-930c-02bb0e01c137">
+        <omgdi:waypoint x="-125.0" y="-75.0"/>
+        <omgdi:waypoint x="-50.0" y="-110.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

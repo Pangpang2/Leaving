@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="ParkCardReturn" name="Return Park Card" isExecutable="true">
+    <startEvent id="sid-f749df1e-247d-4618-bdce-d21301d8d893"/>
+    <userTask id="sid-338bd254-9d44-405d-819b-ffc0e9212396" name="Support: REFM ParkCard Check" activiti:candidateGroups="${'REFM'.concat(groupSuffix)}">
+      <extensionElements>
+        <activiti:taskListener delegateExpression="${taskClaimListener}" event="create"/>
+      </extensionElements>
+    </userTask>
+    <endEvent id="sid-18f9ea38-b777-4c34-a582-0abba3043124"/>
+    <exclusiveGateway id="sid-665ff5b7-1d86-433d-b285-e2928898b2c2"/>
+    <sequenceFlow id="sid-0b6ab398-e684-4a4b-8f16-4dad47bfeab2" sourceRef="sid-338bd254-9d44-405d-819b-ffc0e9212396" targetRef="sid-665ff5b7-1d86-433d-b285-e2928898b2c2"/>
+    <sequenceFlow id="sid-ece74d65-9a9f-4183-8440-468c6d0482f1" sourceRef="sid-665ff5b7-1d86-433d-b285-e2928898b2c2" targetRef="sid-18f9ea38-b777-4c34-a582-0abba3043124">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${response=='approve'}]]></conditionExpression>
+    </sequenceFlow>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-24eb2ca1-0bce-4bbe-a486-1c5ca40d0b08" name="Park Card Reject Mail">
+      <extensionElements>
+        <activiti:executionListener delegateExpression="${rejectListener}" event="start"/>
+        <activiti:field name="to">
+          <activiti:expression>${employeeMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:expression>Request rejected - ${name}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${rejectNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>utf-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-9f6f03fe-39d5-4cbe-baa3-23d9ea0352aa" sourceRef="sid-665ff5b7-1d86-433d-b285-e2928898b2c2" targetRef="sid-24eb2ca1-0bce-4bbe-a486-1c5ca40d0b08">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${response=='reject'}]]></conditionExpression>
+    </sequenceFlow>
+    <userTask id="sid-7a0a54a0-69e2-4764-ae09-336716d824bb" name="Employee Check" activiti:assignee="${self}"/>
+    <sequenceFlow id="sid-1a76e7d5-20eb-4580-84e9-c28604f4259f" sourceRef="sid-24eb2ca1-0bce-4bbe-a486-1c5ca40d0b08" targetRef="sid-7a0a54a0-69e2-4764-ae09-336716d824bb"/>
+    <sequenceFlow id="sid-25b9bc58-0eb3-4e25-8aae-75d616774acd" sourceRef="sid-7a0a54a0-69e2-4764-ae09-336716d824bb" targetRef="sid-338bd254-9d44-405d-819b-ffc0e9212396"/>
+    <sequenceFlow id="sid-d72abfb3-d281-41ac-972e-908e5f4ee83a" sourceRef="sid-f749df1e-247d-4618-bdce-d21301d8d893" targetRef="sid-7a0a54a0-69e2-4764-ae09-336716d824bb"/>
+    <boundaryEvent id="sid-2b71edd2-5905-4474-a3bd-9b5ef48372af" attachedToRef="sid-338bd254-9d44-405d-819b-ffc0e9212396" name="REFM Check Remind" cancelActivity="false">
+      <timerEventDefinition>
+        <timeCycle>${remindTimeCycle}</timeCycle>
+      </timerEventDefinition>
+    </boundaryEvent>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-5487c9d4-66d7-450a-8b55-46bcc378355e" name="REFM Check Remind Mail">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${supportMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:string>Reminder: Your task is overdue in Digital Checklist System</activiti:string>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${remindNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>UTF-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-d7845d06-9005-4468-ae59-9a871a6457ee" sourceRef="sid-2b71edd2-5905-4474-a3bd-9b5ef48372af" targetRef="sid-5487c9d4-66d7-450a-8b55-46bcc378355e"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ParkCardReturn">
+    <bpmndi:BPMNPlane bpmnElement="ParkCardReturn" id="BPMNPlane_ParkCardReturn">
+      <bpmndi:BPMNShape id="shape-d0b3fb2b-848a-4b2a-873e-8073d9a4938e" bpmnElement="sid-f749df1e-247d-4618-bdce-d21301d8d893">
+        <omgdc:Bounds x="-160.0" y="-145.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-47404efd-eca2-44ef-84a2-dd1da1e75319" bpmnElement="sid-338bd254-9d44-405d-819b-ffc0e9212396">
+        <omgdc:Bounds x="-25.0" y="-30.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-d132318d-4a1b-4d78-b2ac-a8db14cb98e1" bpmnElement="sid-18f9ea38-b777-4c34-a582-0abba3043124">
+        <omgdc:Bounds x="390.0" y="-4.9999995" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-58fb3520-8d2d-4aac-b6fb-009959c645af" bpmnElement="sid-665ff5b7-1d86-433d-b285-e2928898b2c2">
+        <omgdc:Bounds x="215.0" y="-10.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-d8e7ae31-4a97-41da-a3e6-13d0a434bdb3" bpmnElement="sid-0b6ab398-e684-4a4b-8f16-4dad47bfeab2">
+        <omgdi:waypoint x="75.0" y="10.0"/>
+        <omgdi:waypoint x="215.0" y="10.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-8987f500-a738-4ee9-843d-0f73fb455e3e" bpmnElement="sid-ece74d65-9a9f-4183-8440-468c6d0482f1">
+        <omgdi:waypoint x="255.0" y="10.0"/>
+        <omgdi:waypoint x="390.0" y="10.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-d7f6992f-8d7b-4607-ae9e-e5297d25558d" bpmnElement="sid-24eb2ca1-0bce-4bbe-a486-1c5ca40d0b08">
+        <omgdc:Bounds x="185.0" y="-170.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-80495518-b5da-4eeb-a96f-3df656d25b01" bpmnElement="sid-9f6f03fe-39d5-4cbe-baa3-23d9ea0352aa">
+        <omgdi:waypoint x="235.0" y="-10.0"/>
+        <omgdi:waypoint x="235.0" y="-90.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-5b5762fb-49bf-4647-9072-c793638e7b63" bpmnElement="sid-7a0a54a0-69e2-4764-ae09-336716d824bb">
+        <omgdc:Bounds x="-25.0" y="-170.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-268f8ea2-8077-4bf5-981d-19a79078b930" bpmnElement="sid-1a76e7d5-20eb-4580-84e9-c28604f4259f">
+        <omgdi:waypoint x="185.0" y="-130.0"/>
+        <omgdi:waypoint x="75.0" y="-130.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-528660c6-3dfc-4aca-aca4-d5676d1609d8" bpmnElement="sid-25b9bc58-0eb3-4e25-8aae-75d616774acd">
+        <omgdi:waypoint x="25.0" y="-90.0"/>
+        <omgdi:waypoint x="25.0" y="-30.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-aaf7fb38-d276-4048-85ae-21b869bf9537" bpmnElement="sid-d72abfb3-d281-41ac-972e-908e5f4ee83a">
+        <omgdi:waypoint x="-130.0" y="-130.0"/>
+        <omgdi:waypoint x="-25.0" y="-130.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-45a0350d-2542-4b61-81e5-b49881ce3e30" bpmnElement="sid-2b71edd2-5905-4474-a3bd-9b5ef48372af">
+        <omgdc:Bounds x="10.1556015" y="33.061226" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-3c2a53ec-0a60-4cdd-b711-5cbe867de43f" bpmnElement="sid-5487c9d4-66d7-450a-8b55-46bcc378355e">
+        <omgdc:Bounds x="-24.038265" y="105.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-5adac63a-d5e6-4a2f-af11-14dcc2bb446d" bpmnElement="sid-d7845d06-9005-4468-ae59-9a871a6457ee">
+        <omgdi:waypoint x="25.155602" y="63.06123"/>
+        <omgdi:waypoint x="25.961735" y="105.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

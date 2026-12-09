@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="create table team user" author="Justin Jia">
+        <createTable tableName="LA_TEAM_USER">
+            <column name="id" type="int" autoIncrement="true" startWith="1">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="teamId" type="int">
+                <constraints nullable="false" foreignKeyName="fk_tu_team" references="LA_TEAM_INFO(id)" />
+            </column>
+            <column name="employeeId" type="int">
+                <constraints nullable="false" foreignKeyName="fk_tu_employoee" references="LA_EMPLOYEE_PI(id)" />
+            </column>
+        </createTable>
+        <sql>
+            INSERT INTO LA_TEAM_USER(id, employeeId, teamId)
+            SELECT id, id as employeeId, teamId
+            FROM LA_EMPLOYEE_PI
+            WHERE teamId IS NOT null;
+        </sql>
+    </changeSet>
+    <changeSet id="update table module contact" author="Justin Jia">
+        <addColumn tableName="LA_MODULE_CONTACTS">
+            <column name="userId" type="int">
+                <constraints foreignKeyName="fk_cm_user" references="LA_TEAM_USER(id)" />
+            </column>
+        </addColumn>
+        <sql>
+            UPDATE LA_MODULE_CONTACTS SET userId=employeeId;
+        </sql>
+    </changeSet>
+    <changeSet id="update system names" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;&lt;b&gt;Dear Colleague,&lt;/b&gt;&lt;/p&gt;&lt;p&gt;The checkout request has been triggered for you. Please follow below instructions to complete the checkout process before lastWorkingDate.&lt;/p&gt;&lt;ul&gt;&lt;li style=&quot;list-style-type: none&quot;&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Step 1:&lt;/b&gt;&lt;ul&gt;&lt;li&gt;Please logon &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt; to finish the online checklist.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=&quot;list-style-type: none&quot;&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Step 2:&lt;/b&gt;&lt;ul&gt;&lt;li&gt;Please return your company PC &amp; Mobile pack to IT support after you finish step 1.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=&quot;list-style-type: none&quot;&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Step 3:&lt;/b&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;For local employees:&lt;/b&gt; completed checklist and termination certificate will be sent out to your personal mobile from e-Signature Tool. Please finish signing at your earliest convenience.&lt;/li&gt;&lt;li&gt;&lt;b&gt;For FLH employees:&lt;/b&gt; please contact Fesco Support onsite to sign on the paper checklist and get termination certificate.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;If your last working date is changed or the termination is cancelled, or you have any inquiry about leaving process, please contact &lt;a href=&quot;https://internal.ericsson.com/answer/6652/hr-support-employees-north-east-asia-rcna?topic=Answer&quot; target=&quot;_blank&quot;&gt;HR Direct&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;For more information about leaving process, please visit &lt;a href=&quot;https://internal.ericsson.com/answer/6004/rnea-leaving-and-transfer?topic=answer&quot; target=&quot;_blank&quot;&gt;Leaving Process (Mainland China) - Internal (ericsson.com)&lt;/a&gt;.&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Thanks for your support and cooperation&lt;/p&gt;&lt;p&gt;We wish you all the best in the future!&lt;/p&gt;&lt;br/&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'employeeNotice'</where>>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;Please be informed that a new checkout request has been triggered for below employee.&lt;/p&gt;&lt;table class=&quot;table table-bordered&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;p&gt;If you are the approver of below items, please login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt; to approve/reject within lead time.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Pending leave&lt;/li&gt;&lt;li&gt;Binding agreement&lt;/li&gt;&lt;li&gt;Finance personal account&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;For manager and approvers of other items, please wait for employee's actions first.&lt;/p&gt;&lt;p&gt;You will receive a notification email when employee submits checkout request of corresponding items for your approval.&lt;/p&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'supportNotice'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;&lt;b&gt;Dear Colleague,&lt;/b&gt;&lt;/p&gt;&lt;p&gt;The checkout request for below employee has been delegated to you. Please follow below instructions to complete the checkout process before lastWorkingDate.&lt;/p&gt;&lt;table class=&quot;table table-bordered&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Contract Type&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Employee Number&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Name&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Crop. ID&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Legal Entity&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;City&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Last Working Date&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Leaving Reason&lt;/th&gt;&lt;th style=&quot;background-color: gray; border: 1px solid;&quot;&gt;Subdivision of Leaving Reason&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;contractType&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeNumber&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeName&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;cropId&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;legalEntity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;employeeCity&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;lastWorkingDate&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;leavingReason&lt;/td&gt;&lt;td style=&quot;border: 1px solid;&quot;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;br/&gt;&lt;ul&gt;&lt;li style=&quot;list-style-type: none&quot;&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Step 1:&lt;/b&gt;&lt;ul&gt;&lt;li&gt;please login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt; to finish the online checklist.&lt;/li&gt;&lt;li style=&quot;list-style-type: none&quot;&gt;Note: leaving employee’s personal information should be filled in.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=&quot;list-style-type: none&quot;&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Step 2:&lt;/b&gt;&lt;ul&gt;&lt;li&gt;please return leaving employee’s PC &amp; Mobile pack to IT support after you finish step 1.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li style=&quot;list-style-type: none&quot;&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Step 3:&lt;/b&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;For local employees:&lt;/b&gt; completed checklist and termination certificate will be sent out to leaving employee’s personal mobile from e-Signature Tool, if applicable. Please remind leaving employee to finish signing at earliest convenience.&lt;/li&gt;&lt;li&gt;&lt;b&gt;For FLH employees:&lt;/b&gt; please contact Fesco Support onsite to sign on the paper checklist and get termination certificate.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;If the last working date is changed or the termination is cancelled, or you have any inquiry about leaving process, please contact &lt;a href=&quot;https://internal.ericsson.com/answer/6652/hr-support-employees-north-east-asia-rcna?topic=Answer&quot; target=&quot;_blank&quot;&gt;HR Direct&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;For more information about leaving process, please visit &lt;a href=&quot;https://internal.ericsson.com/answer/6004/rnea-leaving-and-transfer?topic=answer&quot; target=&quot;_blank&quot;&gt;Leaving Process (Mainland China) - Internal (ericsson.com)&lt;/a&gt;.&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Thanks for your support and cooperation.&lt;/p&gt;&lt;br/&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'delegateNotice'</where>>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Dear Colleague,&lt;/p&gt;&lt;p&gt;Please note that one of your checkout requests has been rejected.&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Request details&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Item name: checkItem&lt;/li&gt;&lt;li&gt;Rejection comment: rejectComment&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Action Needed&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Please check &quot;Rejection comment&quot; above and take actions accordingly.&lt;/li&gt;&lt;li&gt;Login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt; to re-submit request.&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Thanks&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'reject'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;&lt;b&gt;Dear Colleague,&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please note that your checkout request of &lt;b&gt;&quot;pending leave&quot;&lt;/b&gt; has been rejected due to below reasons.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Rejection comment: rejectComment&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;&lt;b&gt;Dear Manager,&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please note that there are still leave application from the subjected employee that are pending your approval. Please take actions as below:&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Go to &lt;a href=&quot;https://ep.ss.sw.ericsson.se/irj/portal&quot; target=&quot;_blank&quot;&gt;MSS&lt;/a&gt; to approve all pending leaves for subjected employee.&lt;/li&gt;&lt;li&gt;Login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt; after approval is done.&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Go to &lt;b&gt;&quot;Task List&quot;&lt;/b&gt; and find the employee.&lt;/li&gt;&lt;li&gt;Click &lt;b&gt;&quot;View&quot;&lt;/b&gt; and find the item of &lt;b&gt;&quot;pending leave&quot;&lt;/b&gt;.&lt;/li&gt;&lt;li&gt;Click &lt;b&gt;&quot;submit&quot;&lt;/b&gt; to send the request to approver for confirmation.&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Thanks&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'plReject'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;This is an email to notify that you have overdue tasks for the leaving process of the following employee. Please visit the &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt;, and take necessary actions as soon as you can.&lt;/p&gt;&lt;p&gt;Thank you for your support!&lt;/p&gt;" />
+            <where>contentKey = 'overdue'</where>
+        </update>
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Hi Team,&lt;/p&gt;&lt;p&gt;One checkout request has been submitted by employeeName (cropId).&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Request details&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Item name: checkItem&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Action Needed&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;Please login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt; by using Corporate email and LAN password.&lt;/li&gt;&lt;li&gt;Go to &lt;b&gt;&quot;Task List&quot;&lt;/b&gt; and find the employee.&lt;/li&gt;&lt;li&gt;Click &lt;b&gt;&quot;View&quot;&lt;/b&gt; to go to the employee's request and find the item that needs your approval.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Approve/Reject&lt;/b&gt; the item within lead time.&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Thanks!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'taskNoticeTemplate'</where>
+        </update>
+    </changeSet>
+    <changeSet id="add fesco email after it approval" author="Justin Jia">
+        <insert tableName="LA_CONTENT_LONG">
+            <column name="contentKey" value="fescoNotice" />
+            <column name="content" value="&lt;p&gt;Dear Fesco team,&lt;/p&gt;&lt;p&gt;The leaving checklist for employee &lt;b&gt;cropName (cropId)&lt;/b&gt; has been submitted. &quot;Mobile Device Pack &amp; Computer&quot; has been returned to and approved by IT team.&lt;br/&gt;Please take your actions as below:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Login &lt;a href=&quot;siteurl&quot; target=&quot;_blank&quot;&gt;Digital Checklist&lt;/a&gt;.&lt;/li&gt;&lt;li&gt;Review the completion status of each checkout item and attachment to make sure they are all completed and confirmed.&lt;/li&gt;&lt;li&gt;Download checklist and click on &quot;submit&quot;.&lt;/li&gt;&lt;li&gt;Login eSignature tool to trigger the signing task of checklist and termination certificate to employee's personal mobile.&lt;/li&gt;&lt;li&gt;When the signing process is completed, go back to Digital Checklist to &quot;complete&quot; the whole process.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Thanks!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best Regards,&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+        </insert>
+    </changeSet>
+    <changeSet id="add active flag to team users" author="Justin Jia">
+        <addColumn tableName="LA_TEAM_USER">
+            <column name="active" type="boolean" defaultValueBoolean="true" />
+        </addColumn>
+        <update tableName="LA_TEAM_USER">
+            <column name="active" valueBoolean="true" />
+        </update>
+    </changeSet>
+    <changeSet id="update airticket module name" author="Justin Jia">
+        <update tableName="LA_MODULE_INFO">
+            <column name="name" value="Travel Bookings" />
+            <where>processId = 'AirTicket'</where>
+        </update>
+    </changeSet>
+    <changeSet id="update airticket module support roles" author="Justin Jia">
+        <update tableName="LA_MODULE_INFO">
+            <column name="supportRoles" value="manager" />
+            <where>processId = 'AirTicket'</where>
+        </update>
+        <insert tableName="LA_MODULE_PROPERTIES">
+            <column name="moduleId" valueNumeric="7"/>
+            <column name="propertyKey" value="managerMail"/>
+            <column name="propertyValue" value="${manager.getCropEmail}"/>
+        </insert>
+    </changeSet>
+    <changeSet id="update delegate reminder" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Please note that this checklist can only be delegated to another authorized person when the employee is unable to complete the online checkout process by herself/himself.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;One checklist can only be delegated once. Please make sure to align with the delegated person in advance.&lt;/li&gt;&lt;li&gt;In the next step of &quot;Personal Info&quot;, all information should be filled out for the leaving employee, instead of the delegated person.&lt;/li&gt;&lt;li&gt;The signing task on the checklist and termination certificate through eSignature tool, when the checkout process is completed, should be done by the leaving employee, if applicable.&lt;/li&gt;&lt;/ul&gt;" />
+            <where>contentKey = 'delegate'</where>>
+        </update>
+    </changeSet>
+    <changeSet id="update manager postsubmit notification link" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Dear Manager,&lt;/p&gt;&lt;p&gt;The leaving checklist has been submitted by employeeName (cropId).&lt;/p&gt;&lt;p&gt;Please remember to remove all products for this employee in &lt;a href=&quot;https://ericsson-dwp.onbmc.com/dwp/app/#/page/49fdkxfa&quot; target=&quot;_blank&quot;&gt;My Support &amp; Services&lt;/a&gt; one day after his/her last working day.&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;text-decoration: underline;&quot;&gt;Reference&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;How to Remove products on behalf of other users?&lt;br/&gt;&lt;a href=&quot;https://ericsson-dwp.onbmc.com/dwp/app/#/knowledge/KBA00221204/rkm&quot; target=&quot;_blank&quot;&gt;My Support &amp; Services : Removing products on behalf of other users&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;p&gt;Best Regards&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'mgrPostNotice'</where>
+        </update>
+    </changeSet>
+    <changeSet id="update emp postsubmit email reminder" author="Justin Jia">
+        <update tableName="LA_CONTENT_LONG">
+            <column name="content" value="&lt;p&gt;Dear Colleague,&lt;/p&gt;&lt;p&gt;Your leaving checklist has been submitted successfully!&lt;/p&gt;&lt;p&gt;Next step please &lt;b&gt;Return your computer&lt;/b&gt; (including power adapter &amp; other accessories) and &lt;b&gt;compoany Mobile phone &amp; SIM card (Mobile Device Pack)&lt;/b&gt; with related accessories to IT Support.&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;For employees of BJ, SH, NJ, GZ, XA, DL and CD, please contact &lt;a href=&quot;https://ericsson.sharepoint.com/sites/LocalIT/SitePages/Common Pages/On-site-Support-Location-List.aspx&quot; target=&quot;_blank&quot;&gt;Local IT Support&lt;/a&gt;.&lt;/li&gt;&lt;li&gt;For employees of other locations, please contact &lt;a href=&quot;https://teams.microsoft.com/l/channel/19%3a1_2-jHjrP6vSM5d1yU8uOz_X6FDiJ974qX1OoQfx4EU1%40thread.tacv2/General?groupId=efe23da7-364b-490a-b518-ac13da1fc606&amp;tenantId=92e84ceb-fbfd-47ab-be52-080c6b87953f&quot; target=&quot;_blank&quot;&gt;Remote IT Support&lt;/a&gt;.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;After your returning of computer and Mobile Device Pack is confirmed:&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;&lt;b&gt;For local employees:&lt;/b&gt; completed checklist and termination certificate will be sent out to your personal mobile from e-Signature Tool. Please finish signing as soon as you receive it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;For FLH employees:&lt;/b&gt; please contact Fesco Support onsite to sign on the paper checklist and get termination certificate.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Reminder:&lt;/b&gt;&lt;/p&gt;&lt;ul class=&quot;list mb-0&quot;&gt;&lt;li&gt;If you have any inquiries or support needed from Ericsson People Function after leaving, please send email to &lt;a href=&quot;mailto:hr.direct.mnea@ericsson.com&quot;&gt;hr.direct.mnea@ericsson.com&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Please complete the transfer formalities of Hukou (户口)、Personal File (个人档案)、党组织关系or Beijing Work and Residence Permit (北京市工作居住证), if applicable, as soon as possible by following &quot;&lt;a href=&quot;https://erilink.ericsson.se/eridoc/erl/objectId/09004cffd37815ce?docno=&amp;action=current&amp;format=pdf&quot; target=&quot;_blank&quot;&gt;FESCO Termination Formalities Notice&lt;/a&gt; (FESCO离职手续办理通知)&quot;&lt;/li&gt;&lt;p&gt;Thank you!&lt;/p&gt;&lt;br/&gt;&lt;p&gt;Best Regards,&lt;/p&gt;&lt;p&gt;People Services MNEA&lt;/p&gt;" />
+            <where>contentKey = 'empPostNotice'</where>>
+        </update>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="TaskNotice" name="Task Notice" isExecutable="true">
+    <startEvent id="sid-81ff5cf9-14a2-4989-b273-6da3681f86df"/>
+    <endEvent id="sid-17d405b4-72cd-412d-89a0-da1da72d6e6d"/>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-a428942f-fc04-492c-a72c-f26e88ffb638" name="Task got Email">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${supportEmail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:expression>${subject}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${template}</activiti:expression>
+        </activiti:field>
+          <activiti:field name="charset">
+              <activiti:string>UTF-8</activiti:string>
+          </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-2e05ebac-64b3-4f02-aa69-922666ef8c80" sourceRef="sid-81ff5cf9-14a2-4989-b273-6da3681f86df" targetRef="sid-a428942f-fc04-492c-a72c-f26e88ffb638"/>
+    <sequenceFlow id="sid-33c6fc73-e26a-4a9b-953a-9c0f9a340a5c" sourceRef="sid-a428942f-fc04-492c-a72c-f26e88ffb638" targetRef="sid-17d405b4-72cd-412d-89a0-da1da72d6e6d"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TaskNotice">
+    <bpmndi:BPMNPlane bpmnElement="TaskNotice" id="BPMNPlane_TaskNotice">
+      <bpmndi:BPMNShape id="shape-b45ba317-418a-4d5f-adb4-3b1e7c58326c" bpmnElement="sid-81ff5cf9-14a2-4989-b273-6da3681f86df">
+        <omgdc:Bounds x="-170.0" y="0.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-c77a5fd2-168f-4b53-8ea1-18820da6735f" bpmnElement="sid-17d405b4-72cd-412d-89a0-da1da72d6e6d">
+        <omgdc:Bounds x="105.0" y="0.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-2d3ea177-11bf-4a83-9c58-ba2f986d0de0" bpmnElement="sid-a428942f-fc04-492c-a72c-f26e88ffb638">
+        <omgdc:Bounds x="-60.0" y="-25.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-c02df929-a749-4707-a4ad-87d0eae6e019" bpmnElement="sid-2e05ebac-64b3-4f02-aa69-922666ef8c80">
+        <omgdi:waypoint x="-140.0" y="15.0"/>
+        <omgdi:waypoint x="-60.0" y="15.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-ec0c2636-2057-46de-a24b-1369dc9fbf09" bpmnElement="sid-33c6fc73-e26a-4a9b-953a-9c0f9a340a5c">
+        <omgdi:waypoint x="40.0" y="15.0"/>
+        <omgdi:waypoint x="105.0" y="15.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

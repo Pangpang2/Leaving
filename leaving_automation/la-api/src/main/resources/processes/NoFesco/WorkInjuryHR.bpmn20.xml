@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="WorkInjuryHR" name="Work Injury" isExecutable="true">
+    <startEvent id="sid-a38d9a4d-c5fa-4c00-a10c-b4522e8ae097"/>
+    <endEvent id="sid-e078ff3d-b924-4965-9719-688048535144"/>
+    <userTask id="sid-8cd416dc-0ddb-43a3-97da-1a358ea269de" name="Employee Check" activiti:assignee="${self}"/>
+    <sequenceFlow id="sid-789e3788-781f-4efc-afda-245b8af96bd4" sourceRef="sid-a38d9a4d-c5fa-4c00-a10c-b4522e8ae097" targetRef="sid-8cd416dc-0ddb-43a3-97da-1a358ea269de"/>
+    <exclusiveGateway id="sid-c1e2b15f-0c79-4ed2-8684-67493cf579d2"/>
+    <sequenceFlow id="sid-a8a434ed-0fa2-479b-8e0c-d17df90a310f" sourceRef="sid-8cd416dc-0ddb-43a3-97da-1a358ea269de" targetRef="sid-c1e2b15f-0c79-4ed2-8684-67493cf579d2"/>
+    <userTask id="sid-6c046add-acf8-4243-acb4-d2f4a01d3965" name="Support: HR Check WorkInjury" activiti:candidateGroups="${'HR'.concat(groupSuffix)}">
+      <extensionElements>
+        <activiti:taskListener delegateExpression="${taskClaimListener}" event="create"/>
+      </extensionElements>
+    </userTask>
+    <sequenceFlow id="sid-df5470bc-5821-47c6-bc85-186fa7ac415a" sourceRef="sid-c1e2b15f-0c79-4ed2-8684-67493cf579d2" targetRef="sid-6c046add-acf8-4243-acb4-d2f4a01d3965">
+      <conditionExpression xsi:type="tFormalExpression">${injury==true}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-f7e458ba-d251-4860-88ab-1d02c6adb6ac" sourceRef="sid-6c046add-acf8-4243-acb4-d2f4a01d3965" targetRef="sid-e078ff3d-b924-4965-9719-688048535144"/>
+    <sequenceFlow id="sid-2e0389e6-8ec6-45d2-979d-ca345c3915b9" sourceRef="sid-c1e2b15f-0c79-4ed2-8684-67493cf579d2" targetRef="sid-e078ff3d-b924-4965-9719-688048535144">
+      <conditionExpression xsi:type="tFormalExpression">${injury==false}</conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_WorkInjury">
+    <bpmndi:BPMNPlane bpmnElement="WorkInjury" id="BPMNPlane_WorkInjury">
+      <bpmndi:BPMNShape id="shape-736d8fab-cdeb-437f-8ba9-3184ae56f57f" bpmnElement="sid-a38d9a4d-c5fa-4c00-a10c-b4522e8ae097">
+        <omgdc:Bounds x="-220.0" y="5.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-c13fb3cf-a8d6-4ae5-ba18-d0ef1d4e7508" bpmnElement="sid-e078ff3d-b924-4965-9719-688048535144">
+        <omgdc:Bounds x="310.0" y="4.999998" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-59e75387-97ac-4e53-afbc-b0d31e88f571" bpmnElement="sid-8cd416dc-0ddb-43a3-97da-1a358ea269de">
+        <omgdc:Bounds x="-115.0" y="-20.000002" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-9cff4e3e-3b53-4de4-9fd4-a7adecf1cd7a" bpmnElement="sid-789e3788-781f-4efc-afda-245b8af96bd4">
+        <omgdi:waypoint x="-190.0" y="20.0"/>
+        <omgdi:waypoint x="-115.0" y="19.999998"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-cfa42f93-2dc3-494d-a827-8035bb4f4689" bpmnElement="sid-c1e2b15f-0c79-4ed2-8684-67493cf579d2">
+        <omgdc:Bounds x="55.0" y="-1.9073486E-6" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-e7e34249-b2de-4ec3-aa02-2c7b23209b25" bpmnElement="sid-a8a434ed-0fa2-479b-8e0c-d17df90a310f">
+        <omgdi:waypoint x="-15.0" y="19.999998"/>
+        <omgdi:waypoint x="55.0" y="19.999998"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-7687dce2-1119-4cae-922c-96fc55e7ceae" bpmnElement="sid-6c046add-acf8-4243-acb4-d2f4a01d3965">
+        <omgdc:Bounds x="145.0" y="-20.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-2d50abd9-bfc7-43e6-9a1f-3dcd06df10f9" bpmnElement="sid-df5470bc-5821-47c6-bc85-186fa7ac415a">
+        <omgdi:waypoint x="95.0" y="19.999998"/>
+        <omgdi:waypoint x="145.0" y="20.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-a8913742-2709-4576-bfa2-0eff3a0ec682" bpmnElement="sid-f7e458ba-d251-4860-88ab-1d02c6adb6ac">
+        <omgdi:waypoint x="245.0" y="20.0"/>
+        <omgdi:waypoint x="310.0" y="19.999998"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-60799b3d-87fd-432f-a64f-991e764fd401" bpmnElement="sid-2e0389e6-8ec6-45d2-979d-ca345c3915b9">
+        <omgdi:waypoint x="75.0" y="40.0"/>
+        <omgdi:waypoint x="75.0" y="112.50001"/>
+        <omgdi:waypoint x="325.0" y="112.50001"/>
+        <omgdi:waypoint x="325.00003" y="35.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

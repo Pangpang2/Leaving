@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="Furniture" name="Furniture" isExecutable="true">
+    <startEvent id="sid-1d25e2fb-5859-4c2f-9697-0ef2ebe080c9"/>
+    <userTask id="sid-d5d37bc2-44ce-485c-84e9-96fee03875fa" activiti:assignee="${self}" name="Furniture_User_Check "/>
+    <sequenceFlow id="sid-7c747cd7-d308-47be-ad11-6efd6d19dbaa" sourceRef="sid-1d25e2fb-5859-4c2f-9697-0ef2ebe080c9" targetRef="sid-d5d37bc2-44ce-485c-84e9-96fee03875fa"/>
+    <userTask id="sid-2161edb3-82ed-4344-b22b-9653df928937" name="Support: Furniture_Manager_Check" activiti:assignee="${manager}" >
+      <extensionElements>
+        <activiti:taskListener delegateExpression="${taskClaimListener}" event="create"/>
+      </extensionElements>
+    </userTask>
+    <endEvent id="sid-a575b0bf-0214-49f6-bc22-c4292eb8ca34"/>
+    <sequenceFlow id="sid-b4b4a57a-18d8-4590-9663-01dddd3097b4" sourceRef="sid-c56d0687-6997-46ef-86e0-70ae6f1149ef" targetRef="sid-a575b0bf-0214-49f6-bc22-c4292eb8ca34" name="Manager_Approved">
+      <conditionExpression><![CDATA[${response=='approve'}]]></conditionExpression>
+    </sequenceFlow>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-9b86da73-56ba-4fce-9234-7429a8379282" name="Furniture_Reject_Mail" isForCompensation="false">
+      <extensionElements>
+        <activiti:executionListener delegateExpression="${rejectListener}" event="start"/>
+        <activiti:field name="to">
+          <activiti:expression>${employeeMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:expression>Request rejected - ${name}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${rejectNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>utf-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-5a1febca-6d28-4ef8-b39d-f9a212210b52" sourceRef="sid-c56d0687-6997-46ef-86e0-70ae6f1149ef" targetRef="sid-9b86da73-56ba-4fce-9234-7429a8379282" name="Manager_Reject">
+      <conditionExpression><![CDATA[${response=='reject'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-0f6cf530-f195-4341-ad30-78f759249466" sourceRef="sid-9b86da73-56ba-4fce-9234-7429a8379282" targetRef="sid-d5d37bc2-44ce-485c-84e9-96fee03875fa"/>
+    <exclusiveGateway id="sid-c56d0687-6997-46ef-86e0-70ae6f1149ef"/>
+    <sequenceFlow id="sid-65c66def-4cf1-441b-88ab-6865be6b8203" sourceRef="sid-2161edb3-82ed-4344-b22b-9653df928937" targetRef="sid-c56d0687-6997-46ef-86e0-70ae6f1149ef"/>
+    <exclusiveGateway id="sid-80009eba-2e35-401a-ad4d-4fec56298c1a"/>
+    <sequenceFlow id="sid-ead85094-648c-4982-8f53-2f1b437c1448" sourceRef="sid-d5d37bc2-44ce-485c-84e9-96fee03875fa" targetRef="sid-80009eba-2e35-401a-ad4d-4fec56298c1a"/>
+    <sequenceFlow id="sid-63dcafee-1020-4919-b2ee-bad1cc683be5" sourceRef="sid-80009eba-2e35-401a-ad4d-4fec56298c1a" targetRef="sid-2161edb3-82ed-4344-b22b-9653df928937">
+      <conditionExpression><![CDATA[${owned=='false'}]]></conditionExpression>
+    </sequenceFlow>
+    <userTask id="sid-bdb38c2b-e398-47b3-bdce-02158d86f26f" name="Support: GCTC Check" activiti:candidateGroups="${'GCTC'.concat(groupSuffix)}">
+      <extensionElements>
+        <activiti:taskListener delegateExpression="${taskClaimListener}" event="create"/>
+      </extensionElements>
+    </userTask>
+    <exclusiveGateway id="sid-1a0cf2e1-10ff-48d4-baef-ea94fbf6b373"/>
+    <sequenceFlow id="sid-98d4642e-0120-4d03-bb08-f516ad583940" sourceRef="sid-80009eba-2e35-401a-ad4d-4fec56298c1a" targetRef="sid-1a0cf2e1-10ff-48d4-baef-ea94fbf6b373">
+      <conditionExpression><![CDATA[${owned=='true'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-30807be5-6130-47e4-aff4-a8a4d3726270" sourceRef="sid-1a0cf2e1-10ff-48d4-baef-ea94fbf6b373" targetRef="sid-a575b0bf-0214-49f6-bc22-c4292eb8ca34">
+      <conditionExpression><![CDATA[${cost==0}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-1582ca5b-4520-4367-81c3-289f7b622652" sourceRef="sid-1a0cf2e1-10ff-48d4-baef-ea94fbf6b373" targetRef="sid-bdb38c2b-e398-47b3-bdce-02158d86f26f">
+      <conditionExpression><![CDATA[${cost>0}]]></conditionExpression>
+    </sequenceFlow>
+    <exclusiveGateway id="sid-f09bf868-82e5-4b84-a4d1-9ede39616b01"/>
+    <sequenceFlow id="sid-f3336182-d19d-40c9-a7c1-b187596a62c8" sourceRef="sid-bdb38c2b-e398-47b3-bdce-02158d86f26f" targetRef="sid-f09bf868-82e5-4b84-a4d1-9ede39616b01"/>
+    <sequenceFlow id="sid-4d9b1813-7ce3-498a-9993-7c358334eafd" sourceRef="sid-f09bf868-82e5-4b84-a4d1-9ede39616b01" targetRef="sid-a575b0bf-0214-49f6-bc22-c4292eb8ca34">
+      <conditionExpression><![CDATA[${response=='approve'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-bf996b66-8c0c-4889-aa06-0adf9879399e" sourceRef="sid-f09bf868-82e5-4b84-a4d1-9ede39616b01" targetRef="sid-9b86da73-56ba-4fce-9234-7429a8379282">
+      <conditionExpression><![CDATA[${response=='reject'}]]></conditionExpression>
+    </sequenceFlow>
+    <boundaryEvent id="sid-f80640f1-f541-410c-bb65-4b9a04bc105e" attachedToRef="sid-2161edb3-82ed-4344-b22b-9653df928937" name="Furniture_Manager_Check_Remind" cancelActivity="false">
+      <timerEventDefinition>
+        <timeCycle>${remindTimeCycle}</timeCycle>
+      </timerEventDefinition>
+    </boundaryEvent>
+    <boundaryEvent id="sid-b1dab11c-7e91-491e-9843-e3b7aa530f36" attachedToRef="sid-bdb38c2b-e398-47b3-bdce-02158d86f26f" name="GCTC Check Remind" cancelActivity="false">
+      <timerEventDefinition>
+        <timeCycle>${remindTimeCycle}</timeCycle>
+      </timerEventDefinition>
+    </boundaryEvent>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-0029f604-5aa3-476a-9124-7ac8c3d00876" name="Furniture_Manager_Check_Remind_Mail">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${managerMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:string>Reminder: Your task is overdue in Digital Checklist System</activiti:string>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${remindNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>UTF-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="sid-cc6b79de-436b-48eb-bafa-598645d9b233" name="GCTC Check Remind Mail">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${supportMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:string>Reminder: Your task is overdue in Digital Checklist System</activiti:string>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${remindNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>UTF-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-dd849eb4-7dc7-4b88-acbe-9ab8397e6e3f" sourceRef="sid-b1dab11c-7e91-491e-9843-e3b7aa530f36" targetRef="sid-cc6b79de-436b-48eb-bafa-598645d9b233"/>
+    <sequenceFlow id="sid-aec1619b-2d8b-4ea7-82a6-da6164d2d74f" sourceRef="sid-f80640f1-f541-410c-bb65-4b9a04bc105e" targetRef="sid-0029f604-5aa3-476a-9124-7ac8c3d00876"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Furniture_module_process">
+    <bpmndi:BPMNPlane bpmnElement="Furniture_module_process" id="BPMNPlane_Furniture_module_process">
+      <bpmndi:BPMNShape id="shape-8ab8f1e3-054e-4a6b-af09-493b95a61dd0" bpmnElement="sid-1d25e2fb-5859-4c2f-9697-0ef2ebe080c9">
+        <omgdc:Bounds x="-560.0" y="110.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-221ecc1c-71c3-42d9-8109-d6afdb286ae2" bpmnElement="sid-d5d37bc2-44ce-485c-84e9-96fee03875fa">
+        <omgdc:Bounds x="-445.0" y="85.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-d7219120-bba3-410d-aa25-b34b59d04ad0" bpmnElement="sid-7c747cd7-d308-47be-ad11-6efd6d19dbaa">
+        <omgdi:waypoint x="-530.0" y="125.0"/>
+        <omgdi:waypoint x="-445.0" y="125.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="sid-67476487-6bc5-4720-885a-8d3eaac2c832" bpmnElement="sid-2161edb3-82ed-4344-b22b-9653df928937">
+        <omgdc:Bounds x="-123.3754" y="180.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-c7e03fdd-9d5c-492a-9f28-4bf9f83a400e" bpmnElement="sid-a575b0bf-0214-49f6-bc22-c4292eb8ca34">
+        <omgdc:Bounds x="245.0" y="110.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-fa1a6fe8-eb10-4c81-8248-c6faf6661194" bpmnElement="sid-b4b4a57a-18d8-4590-9663-01dddd3097b4">
+        <omgdi:waypoint x="110.0" y="220.0"/>
+        <omgdi:waypoint x="260.00003" y="220.0"/>
+        <omgdi:waypoint x="260.0" y="139.99998"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-e367c218-38d5-4ea2-8681-67856ebe4811" bpmnElement="sid-9b86da73-56ba-4fce-9234-7429a8379282">
+        <omgdc:Bounds x="-123.3754" y="375.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-f4dff1f3-6f81-40b3-835f-634eccb59160" bpmnElement="sid-5a1febca-6d28-4ef8-b39d-f9a212210b52">
+        <omgdi:waypoint x="90.0" y="240.0"/>
+        <omgdi:waypoint x="89.99999" y="395.0"/>
+        <omgdi:waypoint x="-23.375397" y="395.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-3286f8b7-1036-4798-a090-26ef7fb8dd99" bpmnElement="sid-0f6cf530-f195-4341-ad30-78f759249466">
+        <omgdi:waypoint x="-123.3754" y="415.0"/>
+        <omgdi:waypoint x="-395.0" y="415.0"/>
+        <omgdi:waypoint x="-395.0" y="165.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-89a20bbf-e9b7-4fdd-b927-e8c143344a84" bpmnElement="sid-c56d0687-6997-46ef-86e0-70ae6f1149ef">
+        <omgdc:Bounds x="70.0" y="200.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-d68c54f1-26bc-437a-bfd2-fc20b6b5b4b4" bpmnElement="sid-65c66def-4cf1-441b-88ab-6865be6b8203">
+        <omgdi:waypoint x="-23.375397" y="220.0"/>
+        <omgdi:waypoint x="70.0" y="220.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-65e17350-455e-4301-a8df-c778d99d63f2" bpmnElement="sid-80009eba-2e35-401a-ad4d-4fec56298c1a">
+        <omgdc:Bounds x="-265.0" y="105.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-c72dba66-b48e-4f8d-a69c-399c8e6c947b" bpmnElement="sid-ead85094-648c-4982-8f53-2f1b437c1448">
+        <omgdi:waypoint x="-345.0" y="125.0"/>
+        <omgdi:waypoint x="-265.0" y="125.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-4dee9c60-8a2d-4053-96d8-41d1ddfcb899" bpmnElement="sid-63dcafee-1020-4919-b2ee-bad1cc683be5">
+        <omgdi:waypoint x="-244.99998" y="145.00002"/>
+        <omgdi:waypoint x="-245.0" y="220.0"/>
+        <omgdi:waypoint x="-123.3754" y="220.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-d5ecb8b7-9fcd-47ac-9d0f-e5e2f0e82747" bpmnElement="sid-bdb38c2b-e398-47b3-bdce-02158d86f26f">
+        <omgdc:Bounds x="-123.3754" y="-45.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-3d82c1a8-1f78-4709-a89a-14ac41e55f88" bpmnElement="sid-1a0cf2e1-10ff-48d4-baef-ea94fbf6b373">
+        <omgdc:Bounds x="-93.3754" y="104.99999" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-3a5a0939-22c3-42f4-a731-680d79d8cab0" bpmnElement="sid-98d4642e-0120-4d03-bb08-f516ad583940">
+        <omgdi:waypoint x="-225.0" y="125.0"/>
+        <omgdi:waypoint x="-93.3754" y="124.99999"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-dde7c673-8cc6-4bda-8370-b6d7c28e91fb" bpmnElement="sid-30807be5-6130-47e4-aff4-a8a4d3726270">
+        <omgdi:waypoint x="-53.375397" y="124.99999"/>
+        <omgdi:waypoint x="245.0" y="125.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-9876f2ed-9928-482b-bd15-6dd5d4ed77a8" bpmnElement="sid-1582ca5b-4520-4367-81c3-289f7b622652">
+        <omgdi:waypoint x="-73.3754" y="104.999985"/>
+        <omgdi:waypoint x="-73.3754" y="64.99999"/>
+        <omgdi:waypoint x="-73.3754" y="35.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-13e93e6e-e02d-40f3-9702-71954d4fb098" bpmnElement="sid-f09bf868-82e5-4b84-a4d1-9ede39616b01">
+        <omgdc:Bounds x="70.0" y="-25.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-02332e7c-f2e6-4880-bfad-73b44be88df3" bpmnElement="sid-f3336182-d19d-40c9-a7c1-b187596a62c8">
+        <omgdi:waypoint x="-23.375397" y="-5.0"/>
+        <omgdi:waypoint x="70.0" y="-5.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-87cf4d0a-1b6a-4151-ac29-c415c99cda5b" bpmnElement="sid-4d9b1813-7ce3-498a-9993-7c358334eafd">
+        <omgdi:waypoint x="110.0" y="-5.0"/>
+        <omgdi:waypoint x="260.0" y="-4.999996"/>
+        <omgdi:waypoint x="260.0" y="109.99999"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-49ae0b93-c934-43b2-8244-bf0edb69a082" bpmnElement="sid-bf996b66-8c0c-4889-aa06-0adf9879399e">
+        <omgdi:waypoint x="90.0" y="-25.0"/>
+        <omgdi:waypoint x="90.0" y="-107.5"/>
+        <omgdi:waypoint x="328.71844" y="-107.5"/>
+        <omgdi:waypoint x="328.71844" y="430.0"/>
+        <omgdi:waypoint x="-23.375397" y="430.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-a261ba0a-a92b-41ed-83c0-7d3be33369e4" bpmnElement="sid-f80640f1-f541-410c-bb65-4b9a04bc105e">
+        <omgdc:Bounds x="-99.92905" y="242.22888" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-7df98e1b-3b06-4fec-8192-b92124a38c1b" bpmnElement="sid-b1dab11c-7e91-491e-9843-e3b7aa530f36">
+        <omgdc:Bounds x="-142.47021" y="-19.718811" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-4046a4f6-4c80-42c0-8772-b3d8329ec8da" bpmnElement="sid-0029f604-5aa3-476a-9124-7ac8c3d00876">
+        <omgdc:Bounds x="-315.0" y="255.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sid-d5e304e7-b6c2-4a63-b3f3-c0bb8b6d5f39" bpmnElement="sid-cc6b79de-436b-48eb-bafa-598645d9b233">
+        <omgdc:Bounds x="-315.0" y="-45.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-8d8c06a5-7974-4ab2-a269-413cd2b587f1" bpmnElement="sid-dd849eb4-7dc7-4b88-acbe-9ab8397e6e3f">
+        <omgdi:waypoint x="-142.47021" y="-4.718811"/>
+        <omgdi:waypoint x="-215.0" y="-5.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-0144193b-836f-43b6-be9b-062f873ec4e2" bpmnElement="sid-aec1619b-2d8b-4ea7-82a6-da6164d2d74f">
+        <omgdi:waypoint x="-84.92905" y="272.22888"/>
+        <omgdi:waypoint x="-84.92905" y="294.99997"/>
+        <omgdi:waypoint x="-215.00002" y="295.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

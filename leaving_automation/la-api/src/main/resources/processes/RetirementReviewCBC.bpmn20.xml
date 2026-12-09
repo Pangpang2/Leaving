@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.activiti.org/processdef">
+  <process id="RetirementReviewCBC" name="Retirement Fesco Review" isExecutable="true">
+    <startEvent id="rfr_start"/>
+    <userTask id="rfr_task_review" name="Support: Fesco Retirement Review" activiti:candidateGroups="${&apos;RETIRE_FESCO&apos;.concat(groupSuffix)}">
+      <outgoing>Flow_1isiy4p</outgoing>
+    </userTask>
+    <endEvent id="rfr_end">
+      <incoming>Flow_1isiy4p</incoming>
+    </endEvent>
+    <boundaryEvent id="rfr_timer_review" attachedToRef="rfr_task_review" name="Fesco Review Remind" cancelActivity="false">
+      <timerEventDefinition>
+        <timeCycle>${remindTimeCycle}</timeCycle>
+      </timerEventDefinition>
+    </boundaryEvent>
+    <serviceTask activiti:delegateExpression="${mailDelegate}" activiti:async="true" id="rfr_mail_remind" name="Fesco Review Remind Mail">
+      <extensionElements>
+        <activiti:field name="to">
+          <activiti:expression>${approverMail}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="subject">
+          <activiti:string>Reminder: Your task is overdue in Digital Checklist System</activiti:string>
+        </activiti:field>
+        <activiti:field name="html">
+          <activiti:expression>${remindNotice}</activiti:expression>
+        </activiti:field>
+        <activiti:field name="charset">
+          <activiti:string>utf-8</activiti:string>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="rfr_flow_start_review" sourceRef="rfr_start" targetRef="rfr_task_review"/>
+    <sequenceFlow id="rfr_flow_timer_remind" sourceRef="rfr_timer_review" targetRef="rfr_mail_remind"/>
+    <sequenceFlow id="Flow_1isiy4p" sourceRef="rfr_task_review" targetRef="rfr_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_RetirementFescoReview">
+    <bpmndi:BPMNPlane bpmnElement="RetirementReviewCBC" id="BPMNPlane_RetirementFescoReview">
+      <bpmndi:BPMNShape id="shape_rfr_start" bpmnElement="rfr_start">
+        <omgdc:Bounds x="15" y="85" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_rfr_task_review" bpmnElement="rfr_task_review">
+        <omgdc:Bounds x="140" y="60" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_rfr_end" bpmnElement="rfr_end">
+        <omgdc:Bounds x="335" y="85" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_rfr_timer_review" bpmnElement="rfr_timer_review">
+        <omgdc:Bounds x="175" y="125" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_rfr_mail_remind" bpmnElement="rfr_mail_remind">
+        <omgdc:Bounds x="140" y="240" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge_rfr_flow_start_review" bpmnElement="rfr_flow_start_review">
+        <omgdi:waypoint x="45" y="100"/>
+        <omgdi:waypoint x="140" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_rfr_flow_timer_remind" bpmnElement="rfr_flow_timer_remind">
+        <omgdi:waypoint x="190" y="155"/>
+        <omgdi:waypoint x="190" y="240"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1isiy4p_di" bpmnElement="Flow_1isiy4p">
+        <omgdi:waypoint x="240" y="100"/>
+        <omgdi:waypoint x="335" y="100"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
